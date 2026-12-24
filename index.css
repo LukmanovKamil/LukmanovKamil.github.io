@@ -1,0 +1,187 @@
+body {
+    background: var(--gradient);
+    min-height: 100vh;
+}
+
+header {
+    background: none;
+    position: static;
+    padding-top: 40px;
+}
+
+.brand img {
+    height: 150px;
+}
+
+.title {
+    font-size: 40px;
+}
+
+.subtitle {
+    font-size: var(--text26);
+}
+
+main {
+    padding: 70px 30px;
+    gap: 70px;
+    width: 70%;
+    margin: auto;
+}
+
+.main-titles p:first-of-type {
+    color: var(--light);
+    font-size: var(--text26);
+    font-weight: 700;
+    text-transform: uppercase;
+    text-align: center;
+}
+
+.main-titles p:last-of-type {
+    color: var(--light);
+    font-size: var(--text22);
+    text-align: center;
+}
+
+.index {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+}
+
+.index-block {
+    border-radius: var(--radius-big);
+    background: var(--light);
+    transition: box-shadow 0.3s ease;
+}
+
+.block-header {
+    display: flex;
+    align-items: center;
+    padding: 40px;
+    gap: 20px;
+}
+
+.block-header img {
+    height: 100px;
+}
+
+.header-img.hover {
+    display: none;
+}
+
+@media (hover: hover) {
+    .index-block:hover .header-img {
+        display: none;
+    }
+}
+
+.block-header img {
+    height: 100px;
+}
+
+.block-title p:first-of-type {
+    color: var(--purple-dark);
+    font-size: 32px;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.block-title p:last-of-type {
+    color: var(--purple-dark);
+    font-size: var(--text26);
+}
+
+.block-img {
+    overflow: hidden;
+    border-radius: 0 0 var(--radius-big) var(--radius-big);
+}
+
+.block-img img {
+    transition: transform 0.4s ease;
+}
+
+@media (hover: hover) {
+    .index-block:hover {
+        box-shadow: 0 0 60px #d45cff, 0 0 70px #ff66ff;
+    }
+}
+
+@media (hover: hover) {
+    .index-block:hover .header-img.hover {
+        display: block;
+    }
+}
+
+@media (hover: hover) {
+    .index-block:hover .block-title p {
+        color: var(--purple-light);
+    }
+}
+
+.block-img img {
+    transition: transform 0.4s ease;
+}
+
+@media (hover: hover) {
+    .index-block:hover .block-img img {
+        transform: scale(1.1);
+    }
+}
+
+
+
+
+
+/* Мобилка */
+@media (max-width: 480px) {
+    .brand img {
+        height: 100px;
+    }
+
+    .title {
+        font-size: var(--text26);
+    }
+
+    .subtitle {
+        font-size: var(--text18);
+    }
+
+    main {
+        gap: 50px;
+        padding: 20px;
+        width: 100%;
+    }
+
+    .main-titles p:first-of-type {
+        font-size: var(--text22);
+    }
+
+    .main-titles p:last-of-type {
+        font-size: var(--text18);
+    }
+
+    .index {
+        flex-direction: column;
+    }
+
+    .block-header {
+        padding: 20px 40px;
+        gap: 30px;
+    }
+
+    .block-header img {
+        height: 60px;
+    }
+
+    .block-title p:first-of-type {
+        font-size: var(--text22);
+    }
+
+    .block-title p:last-of-type {
+        font-size: var(--text18);
+    }
+
+    .block-img img {
+        display: none;
+    }
+}

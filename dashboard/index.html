@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>FREE MOTION - Управление</title>
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <link rel="icon" href="/assets/icons/icon.png">
+    <link rel="apple-touch-icon" href="/assets/icons/icon-dashboard.png">
+    <link rel="stylesheet" href="/assets/css/styles.css">
+    <link rel="stylesheet" href="/dashboard/dashboard.css">
+    <script>
+        if (!location.pathname.endsWith("/dashboard/login.html") && !localStorage.getItem("dashboardUser")) {
+            document.documentElement.style.visibility = "hidden";
+            location.replace("/dashboard/login.html");
+        }
+    </script>
+</head>
+
+<div class="topbar"></div>
+
+<div id="loader">
+    <img id="loader-logo" src="/assets/icons/icon.png">
+</div>
+
+<body>
+    <header>
+        <div class="brand">
+            <a href="#"><img class="logo" src="/assets/icons/logo.png"></a>
+            <div class="titles">
+                <p class="title">FREE MOTION</p>
+                <p class="subtitle">Управление</p>
+            </div>
+        </div>
+        <div class="left">
+            <a href="/calendar">Расписание</a>
+            <a href="/abonements">Абонементы</a>
+            <a href="/championships">Чемпионаты</a>
+            <a href="/">Cайт</a>
+        </div>
+        <div class="right">
+            <a href="#" class="active">План</a>
+            <a href="#">Цели</a>
+        </div>
+    </header>
+
+    <main>
+        <section>
+            <div class="block">
+                <div class="card" style="flex: 1 30%;">
+                    <div class="card-header">
+                        <div class="card-header-left">
+                            <div class="card-header-left-title">Аренда</div>
+                        </div>
+                    </div>
+                    <div class="card-table">
+                        <div class="card-table-header">
+                            <div>Сумма</div>
+                            <div>Цена м²</div>
+                            <div>1 Зал + Р</div>
+                            <div>2 Зал + Р</div>
+                        </div>
+                        <div class="card-table-item">
+                            <input type="number" inputmode="numeric">
+                            <input type="number" inputmode="numeric"readonly>
+                            <input type="number" inputmode="numeric"readonly>
+                            <input type="number" inputmode="numeric"readonly>
+                        </div>
+                    </div>
+                </div>
+                <div class="card" style="flex: 1 40%;">
+                    <div class="card-header">
+                        <div class="card-header-left">
+                            <div class="card-header-left-title">Размеры помещения</div>
+                        </div>
+                    </div>
+                    <div class="card-table">
+                        <div class="card-table-header">
+                            <div>Всего м²</div>
+                            <div>1 Зал м²</div>
+                            <div>2 Зал м²</div>
+                            <div>Р м²</div>
+                            <div>1 Зал + Р м²</div>
+                            <div>2 Зал + Р м²</div>
+                        </div>
+                        <div class="card-table-item">
+                            <input type="number" inputmode="numeric" readonly>
+                            <input type="number" inputmode="numeric">
+                            <input type="number" inputmode="numeric">
+                            <input type="number" inputmode="numeric">
+                            <input type="number" inputmode="numeric" readonly>
+                            <input type="number" inputmode="numeric" readonly>
+                        </div>
+                    </div>
+                </div>
+                <div class="card" style="flex: 1 30%;">
+                    <div class="card-header">
+                        <div class="card-header-left">
+                            <div class="card-header-left-title">Цены</div>
+                        </div>
+                    </div>
+                    <div class="card-table">
+                        <div class="card-table-header">
+                            <div>Пробное</div>
+                            <div>1 Занятие</div>
+                            <div>8 Занятий</div>
+                            <div>12 Занятий</div>
+                        </div>
+                        <div class="card-table-item">
+                            <input type="number" inputmode="numeric">
+                            <input type="number" inputmode="numeric">
+                            <input type="number" inputmode="numeric">
+                            <input type="number" inputmode="numeric">
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="block">
+                <div class="card" style="flex: 1 20%;">
+                    <div class="card-header">
+                        <div class="card-header-left">
+                            <div class="card-header-left-title">Педагоги</div>
+                        </div>
+                    </div>
+                    <div class="card-table">
+                        <div class="card-table-header">
+                            <div>Имя</div>
+                        </div>
+                        <div class="card-table-footer">
+                            <div>Всего</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="card" style="flex: 1 20%;">
+                    <div class="card-header">
+                        <div class="card-header-left">
+                            <div class="card-header-left-title">1 Зал</div>
+                        </div>
+                        <div class="card-header-right">
+                            <div class="card-header-right-value"></div>
+                        </div>
+                    </div>
+                    <div class="card-table">
+                        <div class="card-table-header">
+                            <div>Часы</div>
+                            <div>Стоимость</div>
+                        </div>
+                        <div class="card-table-footer">
+                            <div></div>
+                            <div></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="card" style="flex: 1 20%;">
+                    <div class="card-header">
+                        <div class="card-header-left">
+                            <div class="card-header-left-title">2 Зал</div>
+                        </div>
+                        <div class="card-header-right">
+                            <div class="card-header-right-value"></div>
+                        </div>
+                    </div>
+                    <div class="card-table">
+                        <div class="card-table-header">
+                            <div>Часы</div>
+                            <div>Стоимость</div>
+                        </div>
+                        <div class="card-table-footer">
+                            <div></div>
+                            <div></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="card" style="flex: 1 20%;">
+                    <div class="card-header">
+                        <div class="card-header-left">
+                            <div class="card-header-left-title">Всего</div>
+                        </div>
+                        <div class="card-header-right">
+                            <div class="card-header-right-value">Округлено</div>
+                        </div>
+                    </div>
+                    <div class="card-table">
+                        <div class="card-table-header">
+                            <div>Часы</div>
+                            <div>Стоимость</div>
+                        </div>
+                        <div class="card-table-footer">
+                            <div></div>
+                            <div></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="card" style="flex: 1 60%;">
+                    <div class="card-header">
+                        <div class="card-header-left">
+                            <div class="card-header-left-title">Данные</div>
+                        </div>
+                    </div>
+                    <div class="card-table">
+                        <div class="card-table-header">
+                            <div>Занятия</div>
+                            <div>Цена</div>
+                            <div>Налог</div>
+                            <div>Процент</div>
+                            <div>Вода</div>
+                            <div>Ремонт</div>
+                        </div>
+                        <div class="card-table-footer">
+                            <div></div>
+                            <div></div>
+                            <div></div>
+                            <div></div>
+                            <div></div>
+                            <div></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="block">
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-header-left">
+                            <div class="card-header-left-title">1 Зал</div>
+                        </div>
+                    </div>
+                    <div class="card-calendar"></div>
+                </div>
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-header-left">
+                            <div class="card-header-left-title">2 Зал</div>
+                        </div>
+                    </div>
+                    <div class="card-calendar"></div>
+                </div>
+            </div>
+        </section>
+        <section>
+            <div class="block alt">
+                <div class="card alt">
+                    <div class="card-table alt">
+                        <div class="card-table-header alt">
+                            <div>Педагоги</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-header-center">
+                            <div class="card-header-center-title">Абонементы</div>
+                        </div>
+                    </div>
+                    <div class="card-table alt">
+                        <div class="card-table-header alt">
+                            <div>Количество занятий</div>
+                            <div>Цена абонимента</div>
+                        </div>
+                    </div>
+                    <div class="card-header">
+                        <div class="card-header-center">
+                            <div class="card-header-center-title">Расходы</div>
+                        </div>
+                    </div>
+                    <div class="card-table alt">
+                        <div class="card-table-header alt">
+                            <div>Налог</div>
+                            <div>Аренда</div>
+                            <div>Процент</div>
+                            <div>Вода</div>
+                            <div>Ремонт</div>
+                        </div>
+                    </div>
+                    <div class="card-header">
+                        <div class="card-header-center">
+                            <div class="card-header-center-title">Удержание</div>
+                        </div>
+                    </div>
+                    <div class="card-table alt">
+                        <div class="card-table-header alt">
+                            <div>Текущее</div>
+                            <div>Улучшение</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-header-center">
+                            <div class="card-header-center-title" style="color: var(--red);">Выйти в ноль</div>
+                        </div>
+                    </div>
+                    <div class="card-table alt">
+                        <div class="card-table-header alt">
+                            <div>Ученики</div>
+                            <div>Выручка</div>
+                            <div>Налог</div>
+                            <div>Аренда</div>
+                            <div>Процент</div>
+                            <div>Вода</div>
+                            <div>Ремонт</div>
+                            <div>Расходы</div>
+                            <div>Чистый доход</div>
+                        </div>
+                    </div>
+                    <div class="card-header">
+                        <div class="card-header-center">
+                            <div class="card-header-center-title" style="color: var(--red);">Выйти в ноль с удержанием до июня</div>
+                        </div>
+                    </div>
+                    <div class="card-table alt">
+                        <div class="card-table-header alt">
+                            <div>Текущее</div>
+                            <div>Улучшение</div>
+                        </div>
+                    </div>
+                    <div class="card-header">
+                        <div class="card-header-center">
+                            <div class="card-header-center-title" style="color: var(--red);">Выйти в ноль с удержанием на пробное до июня</div>
+                        </div>
+                    </div>
+                    <div class="card-table alt">
+                        <div class="card-table-header alt">
+                            <div>Текущее</div>
+                            <div>Улучшение</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-header-center">
+                            <div class="card-header-center-title" style="color: var(--orange);">Нормально</div>
+                        </div>
+                    </div>
+                    <div class="card-table alt">
+                        <div class="card-table-header alt">
+                            <div>Ученики</div>
+                            <div>Выручка</div>
+                            <div>Налог</div>
+                            <div>Аренда</div>
+                            <div>Процент</div>
+                            <div>Вода</div>
+                            <div>Ремонт</div>
+                            <div>Расходы</div>
+                            <div>Чистый доход</div>
+                        </div>
+                    </div>
+                    <div class="card-header">
+                        <div class="card-header-center">
+                            <div class="card-header-center-title" style="color: var(--orange);">Выйти в нормально с удержанием до июня</div>
+                        </div>
+                    </div>
+                    <div class="card-table alt">
+                        <div class="card-table-header alt">
+                            <div>Текущее</div>
+                            <div>Улучшение</div>
+                        </div>
+                    </div>
+                    <div class="card-header">
+                        <div class="card-header-center">
+                            <div class="card-header-center-title" style="color: var(--orange);">Выйти в нормально с удержанием на пробное до июня</div>
+                        </div>
+                    </div>
+                    <div class="card-table alt">
+                        <div class="card-table-header alt">
+                            <div>Текущее</div>
+                            <div>Улучшение</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-header-center">
+                            <div class="card-header-center-title" style="color: var(--green);">Отлично</div>
+                        </div>
+                    </div>
+                    <div class="card-table alt">
+                        <div class="card-table-header alt">
+                            <div>Ученики</div>
+                            <div>Выручка</div>
+                            <div>Налог</div>
+                            <div>Аренда</div>
+                            <div>Процент</div>
+                            <div>Вода</div>
+                            <div>Ремонт</div>
+                            <div>Расходы</div>
+                            <div>Чистый доход</div>
+                        </div>
+                    </div>
+                    <div class="card-header">
+                        <div class="card-header-center">
+                            <div class="card-header-center-title" style="color: var(--green);">Выйти в отлично с удержанием до июня</div>
+                        </div>
+                    </div>
+                    <div class="card-table alt">
+                        <div class="card-table-header alt">
+                            <div>Текущее</div>
+                            <div>Улучшение</div>
+                        </div>
+                    </div>
+                    <div class="card-header">
+                        <div class="card-header-center">
+                            <div class="card-header-center-title" style="color: var(--green);">Выйти в отлично с удержанием на пробное до июня</div>
+                        </div>
+                    </div>
+                    <div class="card-table alt">
+                        <div class="card-table-header alt">
+                            <div>Текущее</div>
+                            <div>Улучшение</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </section>
+    </main>
+</body>
+
+<script type="module" src="/dashboard/dashboard.js"></script>
+
+<div class="bottombar"></div>
+
+</html>

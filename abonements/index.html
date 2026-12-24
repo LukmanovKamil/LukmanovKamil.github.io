@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>FREE MOTION - Абонементы</title>
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <link rel="icon" href="/assets/icons/icon.png">
+    <link rel="apple-touch-icon" href="/assets/icons/icon-abonements.png">
+    <link rel="stylesheet" href="/assets/css/styles.css">
+    <link rel="stylesheet" href="/abonements/abonements.css">
+    <script>
+        if (!location.pathname.endsWith("/abonements/login.html") && !localStorage.getItem("abonementsUser")) {
+            document.documentElement.style.visibility = "hidden";
+            location.replace("/abonements/login.html");
+        }
+    </script>
+</head>
+
+<div class="topbar"></div>
+
+<div id="loader">
+    <img id="loader-logo" src="/assets/icons/icon.png">
+</div>
+
+<body>
+    <header>
+        <div class="brand">
+            <a href="#"><img class="logo" src="/assets/icons/logo.png"></a>
+            <div class="titles">
+                <p class="title">FREE MOTION</p>
+                <p class="subtitle">Абонементы</p>
+            </div>
+        </div>
+        <div class="left">
+            <a href="/calendar">Расписание</a>
+            <a href="/abonements" class="active">Абонементы</a>
+            <a href="/championships">Чемпионаты</a>
+        </div>
+        <div class="right">
+            <img class="teacher-avatar" src="/assets/users/Руди/avatar.webp">
+            <div>
+                <p class="teacher-name">Руди Ярослав</p>
+                <p class="teacher-direction">Направление «R»</p>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <div class="block" style="flex: 1 70%;"></div>
+
+        <div class="block" style="flex: 1 30%;">
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-header-center">
+                        <p class="card-header-center-title">Итоги</p>
+                        <p class="card-header-center-date">Сегодняшняя дата</p>
+                    </div>
+                </div>
+                <div class="results-table">
+                    <div class="results-number1">
+                        <p class="results-number1-title">Учеников</p>
+                        <p class="results-number1-value">0</p>
+                    </div>
+                    <div class="results-number2">
+                        <p class="results-number2-title">Стоимость</p>
+                        <p class="results-number2-value">0 ₽</p>
+                    </div>
+                    <div class="results-number3">
+                        <p class="results-number3-title">Оплачено</p>
+                        <p class="results-number3-value">0 ₽</p>
+                    </div>
+                    <div class="results-number4">
+                        <p class="results-number4-title">Осталось</p>
+                        <p class="results-number4-value">0 ₽</p>
+                    </div>
+                    <div class="results-number5 green">
+                        <p class="results-number5-title">Доход</p>
+                        <p class="results-number5-value">0 ₽</p>
+                    </div>
+                    <div class="results-number6 red">
+                        <p class="results-number6-title">Расход</p>
+                        <p class="results-number6-value">0 ₽</p>
+                    </div>
+                </div>
+                <div class="expenses-table">
+                    <div class="expenses-number1">
+                        <div class="expenses-number1-title">Налог</div>
+                        <div class="expenses-number1-value">0 ₽</div>
+                    </div>
+                    <div class="expenses-number2">
+                        <div class="expenses-number2-title">Аренда</div>
+                        <div class="expenses-number2-value">0 ₽</div>
+                    </div>
+                    <div class="expenses-number3">
+                        <div class="expenses-number3-title">Процент</div>
+                        <div class="expenses-number3-value">0 ₽</div>
+                    </div>
+                    <div class="expenses-number4">
+                        <div class="expenses-number4-title">Вода</div>
+                        <div class="expenses-number4-value">0 ₽</div>
+                    </div>
+                    <div class="expenses-number5">
+                        <div class="expenses-number5-title">Ремонт</div>
+                        <div class="expenses-number5-value">0 ₽</div>
+                    </div>
+                    <div class="expenses-number6">
+                        <div class="expenses-number6-title">Сумма:</div>
+                        <div class="expenses-number6-value">0 ₽</div>
+                    </div>
+                </div>
+                <button class="add-gro">
+                    <img src="/assets/icons/add.png">
+                    <p>Добавить группу</p>
+                </button>
+            </div>
+        </div>
+    </main>
+</body>
+
+<script type="module" src="/abonements/abonements.js"></script>
+
+<div class="bottombar"></div>
+
+</html>

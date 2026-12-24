@@ -1,0 +1,612 @@
+.teacher-avatar {
+    height: 70px;
+    border-radius: 100%;
+    border-top: 5px solid var(--purple-light);
+    border-right: 2px solid var(--purple-light);
+    border-bottom: 2px solid var(--purple-light);
+    border-left: 5px solid var(--purple-light);
+    transition: var(--speed3);
+}
+
+@media (hover: hover) {
+    .teacher-avatar:hover {
+        transform: scale(1.1);
+    }
+}
+
+.teacher-name {
+    color: var(--purple-light);
+    font-weight: 700;
+    font-size: var(--text22);
+}
+
+.teacher-direction {
+    color: var(--purple-light);
+    font-size: var(--text15);
+}
+
+main {
+    flex-direction: row;
+    align-items: flex-start
+}
+
+.block {
+    flex-direction: column;
+}
+
+.block:last-of-type {
+    position: sticky;
+    top: 130px;
+}
+
+.block:last-of-type .card {
+    gap: 10px;
+}
+
+.card-header-center-title {
+    font-size: var(--text26);
+}
+
+.card-header-left-title:empty::before,
+.card-header-left-title:not(:focus):empty::before {
+    content: attr(data-placeholder);
+    font-size: var(--text18);
+    font-weight: 400;
+    text-decoration: underline;
+}
+
+.card-header-left-abonemets {
+    color: var(--purple-light);
+    font-size: var(--text15);
+}
+
+.card-table-header,
+.card-table-item,
+.card-table-footer {
+    grid-template-columns: 4fr 30fr 10fr 10fr 10fr 10fr 10fr 4fr;
+}
+
+.add-stu,
+.edit-title,
+.delete-gro {
+    width: 40px;
+    height: 40px;
+    padding: 0px;
+}
+
+.number {
+    color: var(--purple-light);
+    font-size: var(--text15);
+}
+
+.fio {
+    color: var(--purple-light);
+    font-size: var(--text15);
+}
+
+.fio:empty::before,
+.fio:not(:focus):empty::before {
+    content: attr(data-placeholder);
+    text-decoration: underline;
+}
+
+.number2 {
+    color: var(--green) !important;
+}
+
+.number3 {
+    color: var(--red) !important;
+}
+
+.number3.highlight {
+    background: var(--purple-light) !important;
+    color: var(--light) !important;
+}
+
+.buttons {
+    display: flex;
+    gap: 5px;
+}
+
+.edit-stu,
+.delete-stu {
+    background: transparent;
+    border: none;
+    padding: 0px;
+    opacity: 0.1;
+}
+
+@media (hover: hover) {
+
+    .edit-stu:hover,
+    .delete-stu:hover {
+        opacity: 1;
+        background: transparent;
+    }
+}
+
+@media (hover: hover) {
+
+    .edit-stu:hover img,
+    .delete-stu:hover img {
+        filter: none;
+    }
+}
+
+.results-table {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    grid-template-rows: repeat(11, 1fr);
+    gap: 10px;
+    aspect-ratio: 10 / 8;
+}
+
+.results-table>div {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    gap: 5px;
+    background: var(--light);
+    border-radius: var(--radius-small);
+    border: 1px solid var(--glass);
+    color: var(--purple-light);
+}
+
+.results-number1 {
+    grid-area: 1 / 1 / 4 / 3;
+}
+
+.results-number2 {
+    grid-area: 1 / 3 / 4 / 5;
+}
+
+.results-number3 {
+    grid-area: 4 / 1 / 8 / 3;
+}
+
+.results-number4 {
+    grid-area: 4 / 3 / 8 / 5;
+}
+
+.results-number5 {
+    grid-area: 8 / 1 / 10 / 5;
+}
+
+
+.results-number6 {
+    grid-area: 10 / 1 / 12 / 5;
+}
+
+.results-number1-title,
+.results-number2-title,
+.results-number3-title,
+.results-number4-title,
+.results-number5-title,
+.results-number6-title {
+    font-size: var(--text13);
+    text-transform: uppercase;
+}
+
+.results-number1-value,
+.results-number2-value,
+.results-number3-value,
+.results-number4-value,
+.results-number5-value,
+.results-number6-value {
+    font-size: var(--text22);
+    font-weight: 700;
+}
+
+.results-number3-value {
+    color: var(--green);
+}
+
+.results-number4-value {
+    color: var(--red);
+}
+
+.expenses-table {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.expenses-number1,
+.expenses-number2,
+.expenses-number3,
+.expenses-number4,
+.expenses-number5,
+.expenses-number6 {
+    display: grid;
+    text-align: center;
+    grid-template-columns: 1fr 1fr;
+    color: var(--purple-light);
+    padding: 10px 0px;
+    align-items: center;
+    font-size: var(--text15);
+}
+
+.expenses-number1,
+.expenses-number2,
+.expenses-number6 {
+    background: var(--glass);
+    border-radius: var(--radius-small);
+    font-weight: 700;
+    font-size: var(--text18);
+    height: 40px;
+}
+
+.expenses-number2,
+.expenses-number6 {
+    position: relative;
+}
+
+.expenses-number2::after,
+.expenses-number6::after {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: var(--text15);
+}
+
+.expenses-number2::after {
+    content: "10 число";
+}
+
+.expenses-number6::after {
+    content: "1 число";
+}
+
+.add-gro {
+    height: 40px;
+}
+
+.card-header-left-counts {
+    gap: 5px;
+    display: none;
+}
+
+.count {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 100%;
+    font-size: var(--text15);
+    font-weight: 700;
+}
+
+.count[hidden] {
+    display: none;
+}
+
+.card-header-left-summarys {
+    gap: 5px;
+    display: none;
+}
+
+.summary {
+    font-size: var(--text13);
+    font-weight: 700;
+    padding: 5px;
+    border-radius: var(--radius-small);
+}
+
+
+
+
+
+/* Мобилка */
+@media (max-width: 480px) {
+    .right {
+        display: flex;
+        padding: 0 5px;
+        height: 60px;
+        margin-right: 10px;
+    }
+
+    .right>div {
+        display: none;
+    }
+
+    .teacher-avatar {
+        height: 50px;
+    }
+
+    main {
+        flex-direction: column-reverse;
+    }
+
+    .block {
+        gap: 10px;
+        width: 100%;
+    }
+
+    .block:last-of-type {
+        position: static;
+    }
+
+    .card-header-center {
+        gap: 5px;
+    }
+
+    .card-header-center-date {
+        font-size: var(--text13);
+    }
+
+    .results-table {
+        gap: 5px;
+    }
+
+    .results-number1-title,
+    .results-number2-title,
+    .results-number3-title,
+    .results-number4-title,
+    .results-number5-title,
+    .results-number6-title {
+        text-transform: none;
+    }
+
+    .expenses-number1,
+    .expenses-number2,
+    .expenses-number6 {
+        font-size: var(--text15);
+    }
+
+    .expenses-number3,
+    .expenses-number4,
+    .expenses-number5 {
+        font-size: var(--text13);
+    }
+
+    .results-table>div {
+        gap: 0px;
+    }
+
+    .expenses-number2::after,
+    .expenses-number6::after {
+        font-size: var(--text13);
+    }
+
+    .block:first-of-type .card-header {
+        padding: 10px 15px;
+        position: relative;
+    }
+
+    .card-header-right {
+        position: absolute;
+        right: 10px;
+    }
+
+    .card-table-header {
+        display: none;
+    }
+
+    .card {
+        border: 1px solid var(--border-purple);
+    }
+
+    .card-table-item {
+        grid-template-columns: repeat(8, 1fr);
+        grid-auto-rows: auto;
+        padding: 10px;
+        border-radius: var(--radius-small);
+        background: var(--light);
+        height: auto;
+        border: 1px solid var(--border-purple);
+    }
+
+    .number {
+        grid-area: 1 / 1 / 2 / 2;
+        text-align: center;
+        padding: 10px 0;
+        font-size: var(--text18);
+        font-weight: 700;
+    }
+
+    .card-table-item>.fio {
+        grid-area: 1 / 2 / 2 / 9;
+        text-align: left;
+        padding: 10px 0;
+        font-size: var(--text18);
+        font-weight: 700;
+    }
+
+    .card-table-item input[type="number"],
+    .card-table-item input[type="date"] {
+        opacity: 1;
+        height: 60px;
+        position: relative;
+    }
+
+    .card-table-item .date1 {
+        grid-area: 2 / 1 / 3 / 5;
+        aspect-ratio: 10 / 4;
+        font-size: var(--text15);
+    }
+
+    .card-table-item .date2 {
+        grid-area: 2 / 5 / 3 / 9;
+        aspect-ratio: 10 / 4;
+        font-size: var(--text15);
+    }
+
+    .card-table-item .number1 {
+        grid-area: 3 / 1 / 4 / 5;
+        aspect-ratio: 10 / 4;
+        font-size: var(--text18);
+    }
+
+    .card-table-item .number2 {
+        grid-area: 3 / 5 / 4 / 9;
+        aspect-ratio: 10 / 4;
+        font-size: var(--text18);
+    }
+
+    .card-table-item .number3 {
+        grid-area: 4 / 1 / 5 / 9;
+        aspect-ratio: 10 / 2;
+        font-size: var(--text18);
+    }
+
+    .card-table-item .buttons {
+        grid-area: 5 / 1 / 6 / 9;
+        justify-content: space-around;
+    }
+
+    .card-table-item button {
+        width: auto;
+    }
+
+    .card-table-item .buttons img {
+        height: 30px;
+    }
+
+    .buttons button {
+        opacity: 1;
+    }
+
+    .date1::after {
+        content: "Активен до";
+    }
+
+    .date2::after {
+        content: "Оплата до";
+    }
+
+    .card-table-item>.date1::after,
+    .card-table-item>.date2::after {
+        position: absolute;
+        bottom: 0px;
+        left: 50%;
+        transform: translateX(-50%);
+        font-size: var(--text13);
+        background: var(--light);
+        padding: 0 5px;
+        border-radius: var(--radius-small);
+    }
+
+    .card .card-table {
+        display: none;
+    }
+
+    .card.open .card-table {
+        display: flex;
+        gap: 10px;
+    }
+
+    .card-table-item.open {
+        border: 1px solid var(--purple-light);
+        background: var(--glass);
+    }
+
+    .card-table-item .number1,
+    .card-table-item .number2,
+    .card-table-item .number3,
+    .card-table-item .buttons {
+        display: none;
+    }
+
+    .card-table-item.open .number1,
+    .card-table-item.open .number2,
+    .card-table-item.open .number3,
+    .card-table-item.open .buttons {
+        display: flex;
+    }
+
+    .card-table-footer {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        grid-auto-rows: auto;
+        padding: 10px;
+        border: none;
+        border-radius: var(--radius-small);
+        height: auto;
+        border: 1px solid var(--border-purple);
+    }
+
+    .card-table-footer>div:not([class]) {
+        display: none;
+    }
+
+    .card-table-footer .sum {
+        font-size: 0;
+        grid-area: 1 / 1 / 2 / 5;
+        text-align: left;
+        font-weight: 700;
+    }
+
+    .card-table-footer .sum {
+        display: flex;
+    }
+
+    .card-table-footer .sum::after {
+        content: "Итоги группы";
+        padding: 10px 15px;
+        font-size: var(--text22);
+    }
+
+    .card-table-footer .sum-number1 {
+        grid-area: 2 / 1 / 4 / 3;
+        aspect-ratio: 1;
+        height: auto;
+    }
+
+    .card-table-footer .sum-number2 {
+        grid-area: 2 / 3 / 3 / 5;
+        height: 100%;
+    }
+
+    .card-table-footer .sum-number3 {
+        grid-area: 3 / 3 / 4 / 5;
+        height: 100%;
+    }
+
+    .card-table-footer>div[class^="sum-"] {
+        position: relative;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background: var(--white);
+        border-radius: var(--radius-small);
+        font-size: var(--text22);
+    }
+
+    .card-table-footer .sum-number1::after {
+        content: "Стоимость";
+    }
+
+    .card-table-footer .sum-number2::after {
+        content: "Оплачено";
+    }
+
+    .card-table-footer .sum-number3::after {
+        content: "Осталось";
+    }
+
+    .card-table-footer>div[class^="sum-"]::after {
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        transform: translate(-50%, calc(-50% + 20px));
+        font-size: var(--text13);
+        font-weight: 400;
+    }
+
+    .card-table-footer .sum-number1:empty::before,
+    .card-table-footer .sum-number2:empty::before,
+    .card-table-footer .sum-number3:empty::before {
+        content: "0 ₽";
+    }
+
+    .card-header-left-counts {
+        display: flex;
+    }
+
+    .card-header-left-summarys {
+        display: flex;
+    }
+}

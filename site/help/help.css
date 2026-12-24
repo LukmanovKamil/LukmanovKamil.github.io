@@ -1,0 +1,132 @@
+.help-img {
+    width: 100%;
+    border-radius: var(--radius-big);
+    box-shadow: var(--shadow);
+}
+
+hr {
+    border-top: 3px solid var(--purple-light);
+    width: 100%;
+    border-radius: 100%;
+}
+
+.help-title {
+    padding: 20px 0;
+    color: var(--purple-dark);
+    font-size: var(--text26);
+    border-bottom: 1px solid var(--purple-light);
+    text-align: center;
+    cursor: pointer;
+    font-weight: 700;
+}
+
+@media (hover: hover) {
+
+    .help-title:hover,
+    .help-title:hover::after {
+        color: var(--purple-light);
+    }
+}
+
+.help-title.active {
+    color: var(--purple-light);
+}
+
+.help-text {
+    transform: scaleY(0);
+    transition: opacity 0.3s ease, transform 0.3s ease;
+    overflow: hidden;
+    max-height: 0;
+    border-bottom: 3px solid var(--purple-light);
+    border-radius: var(--radius-small);
+}
+
+.help-text.active {
+    display: flex;
+    flex-direction: column;
+    padding: 20px 0;
+    max-height: 100%;
+    transform: scaleY(1);
+    gap: 20px;
+}
+
+.help-text>p {
+    color: var(--purple-dark);
+    text-align: center;
+    font-size: var(--text22);
+}
+
+.help-text b {
+    color: var(--purple-light);
+}
+
+@media (hover: hover) {
+    .help-text a:hover {
+        color: var(--purple-light);
+        text-decoration: underline;
+    }
+}
+
+.help-price {
+    display: flex;
+    flex-wrap: wrap;
+}
+
+.price {
+    flex: 1 1 200px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+}
+
+.price img {
+    height: 140px;
+    border-radius: 100%;
+}
+
+.price-title p {
+    color: var(--purple-light);
+    font-size: var(--text15);
+    text-align: center;
+}
+
+.price-title p:last-of-type {
+    font-size: var(--text18);
+    font-weight: 700;
+}
+
+
+
+
+
+/* Мобилка */
+@media (max-width: 480px) {
+    .help-img {
+        border-radius: var(--radius-small);
+    }
+
+    .help-title {
+        font-size: var(--text22);
+    }
+
+    .help-text.active {
+        padding: 10px 0;
+    }
+
+    .help-text>p {
+        font-size: var(--text18);
+    }
+
+    .help-price {
+        flex-wrap: nowrap;
+    }
+
+    .price img {
+        height: 50px;
+    }
+
+    .price-title p {
+        font-size: var(--text13);
+    }
+}

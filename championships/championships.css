@@ -1,0 +1,164 @@
+.card {
+    width: auto;
+    min-width: 1000px;
+}
+
+.card-table-header,
+.card-table-item {
+    grid-template-columns: 20fr 10fr 10fr 20fr 3fr;
+}
+
+.name,
+.city,
+.date,
+.link a {
+    padding: 0 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 30px;
+    font-size: var(--text15);
+}
+
+.name {
+    color: var(--purple-light);
+}
+
+.city {
+    color: var(--purple-light);
+}
+
+.date {
+    border-radius: var(--radius-small);
+}
+
+.link a {
+    color: var(--purple-light);
+    transition: var(--speed1);
+}
+
+@media (hover: hover) {
+    .link a:hover {
+        transform: scale(1.1);
+        text-decoration: underline;
+    }
+}
+
+.buttons {
+    display: flex;
+    gap: 5px;
+}
+
+.add-champ {
+    display: flex;
+    gap: 5px;
+    height: 50px;
+    border-radius: 0 0 var(--radius-small) var(--radius-small);
+}
+
+@media (hover: hover) {
+    .add-champ:hover {
+        transform: scale(1);
+    }
+}
+
+.teachers .buttons {
+    visibility: hidden;
+}
+
+.teachers .add-champ {
+    display: none;
+}
+
+.edit-champ,
+.delete-champ {
+    background: transparent;
+    border: none;
+    padding: 0px;
+    opacity: 0.1;
+}
+
+@media (hover: hover) {
+
+    .edit-champ:hover,
+    .delete-champ:hover {
+        opacity: 1;
+        background: transparent;
+    }
+}
+
+@media (hover: hover) {
+
+    .edit-champ:hover img,
+    .delete-champ:hover img {
+        filter: none;
+    }
+}
+
+
+
+
+
+/* Мобилка */
+@media (max-width: 480px) {
+    .card {
+        min-width: auto;
+        width: 100%;
+    }
+
+    .card-table {
+        gap: 10px;
+    }
+
+    .card-table-header {
+        display: none;
+    }
+
+    .card-table-item {
+        grid-template-columns: 1fr;
+        height: auto;
+        grid-auto-flow: row;
+        gap: 10px;
+        border-bottom: 1px solid var(--border-purple);
+        padding: 10px;
+    }
+
+    .name {
+        height: 20px;
+        font-size: var(--text18);
+        font-weight: 700;
+    }
+
+    .city {
+        height: 20px;
+    }
+
+    .date {
+        height: 40px;
+    }
+
+    .link a {
+        height: 20px;
+        text-decoration: underline;
+    }
+
+    .buttons {
+        justify-content: space-around;
+    }
+
+    .buttons button {
+        width: auto;
+    }
+
+    .card-table-item .buttons img {
+        height: 20px;
+    }
+
+    .buttons button {
+        opacity: 1;
+    }
+
+    .teachers .buttons {
+        display: none;
+    }
+}

@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>FREE MOTION - Чемпионаты</title>
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <link rel="icon" href="/assets/icons/icon.png">
+    <link rel="apple-touch-icon" href="/assets/icons/icon-championships.png">
+    <link rel="stylesheet" href="/assets/css/styles.css">
+    <link rel="stylesheet" href="/championships/championships.css">
+    <script>
+        if (!location.pathname.endsWith("/championships/login.html") && !localStorage.getItem("championshipsUser")) {
+            document.documentElement.style.visibility = "hidden";
+            location.replace("/championships/login.html");
+        }
+    </script>
+</head>
+
+<div class="topbar"></div>
+
+<div id="loader">
+    <img id="loader-logo" src="/assets/icons/icon.png">
+</div>
+
+<body>
+    <header>
+        <div class="brand">
+            <a href="#"><img class="logo" src="/assets/icons/logo.png"></a>
+            <div class="titles">
+                <p class="title">FREE MOTION</p>
+                <p class="subtitle">Чемпионаты</p>
+            </div>
+        </div>
+        <div class="left">
+            <a href="/calendar">Расписание</a>
+            <a href="/abonements">Абонементы</a>
+            <a href="/championships" class="active">Чемпионаты</a>
+        </div>
+    </header>
+
+    <main>
+        <div class="card" style="flex: 1 30%;">
+            <div class="card-table">
+                <div class="card-table-header">
+                    <div>Название</div>
+                    <div>Город</div>
+                    <div>Дата</div>
+                    <div>Ссылка</div>
+                    <div></div>
+                </div>
+                <button class="add-champ">
+                    <img src="/assets/icons/add.png">
+                    <p>Добавить чемпионат</p>
+                </button>
+            </div>
+        </div>
+    </main>
+</body>
+
+<script type="module" src="/championships/championships.js"></script>
+
+<div class="bottombar"></div>
+
+</html>

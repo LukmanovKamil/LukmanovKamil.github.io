@@ -1,0 +1,244 @@
+/* Кнопка для модалки прайса */
+.price {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: var(--text15);
+    height: 30px;
+    color: var(--purple-light);
+    border-radius: var(--radius-small);
+    background: var(--light);
+    border: 1px solid var(--border-purple);
+    cursor: pointer;
+    transition: var(--speed1);
+}
+
+@media (hover: hover) {
+    .price:hover {
+        transform: scale(1.1);
+        background: var(--glass);
+    }
+}
+
+.price.alt {
+    color: var(--grey);
+    border: 1px solid var(--glass);
+    cursor: text;
+}
+
+@media (hover: hover) {
+    .price.alt:hover {
+        background: var(--light);
+    }
+}
+
+/* Для имен педагогов */
+.user {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: var(--light);
+    font-size: var(--text15);
+    height: 30px;
+    border-radius: var(--radius-small);
+    transition: var(--speed1);
+}
+
+@media (hover: hover) {
+    .user:hover {
+        transform: scale(1.1);
+    }
+}
+
+.user.alt {
+    height: 50px;
+    cursor: pointer;
+}
+
+/* Карточка для изображения */
+.card_visit {
+    display: flex;
+    flex-direction: column;
+    width: 600px;
+    overflow: hidden;
+    background: var(--white);
+    border-radius: var(--radius-big);
+    border: 1px solid var(--glass);
+}
+
+.card_visit-header {
+    background: linear-gradient(10deg, var(--purple-dark), var(--purple-light));
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    padding: 20px 20px 10px;
+    position: relative;
+}
+
+.card_visit-header-top {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+}
+
+.card_visit-header-top-avatar {
+    height: 100px;
+    border-radius: 100%;
+    border-top: 5px solid var(--light);
+    border-right: 2px solid var(--light);
+    border-bottom: 2px solid var(--light);
+    border-left: 5px solid var(--light);
+}
+
+.card_visit-header-top-user {
+    color: var(--light);
+    font-size: var(--text26);
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.card_visit-logo {
+    position: absolute;
+    height: 50px;
+    right: 20px;
+    top: 20px;
+}
+
+.card_visit-header-bottom {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.card_visit-header-bottom-title {
+    text-align: center;
+    font-size: var(--text15);
+    font-weight: 700;
+    text-transform: uppercase;
+    color: var(--light);
+}
+
+.card_visit-header-bottom-table {
+    display: flex;
+    gap: 10px;
+    padding: 0 40px;
+}
+
+.card_visit-header-bottom-table-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: var(--glass);
+    padding: 10px;
+    border-radius: var(--radius-big);
+    flex: 1;
+    color: var(--purple-light);
+}
+
+.card_visit-header-bottom-table-item-title {
+    text-transform: uppercase;
+    font-size: var(--text13);
+}
+
+.card_visit-header-bottom-table-item-value {
+    font-size: var(--text26);
+    font-weight: 700;
+}
+
+.card_visit-body {
+    display: flex;
+    flex-direction: column;
+    padding: 20px;
+    gap: 20px;
+}
+
+.card_visit-body-top {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.card_visit-body-bottom {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.card_visit-body-title {
+    font-size: var(--text15);
+    font-weight: 700;
+    text-transform: uppercase;
+    color: var(--purple-light);
+    text-align: center;
+}
+
+.card_visit-body-table-bottom {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.card_visit-body-table-header {
+    display: grid;
+    grid-template-columns: 180px repeat(3, 1fr);
+    font-size: var(--text15);
+    border-radius: var(--radius-small) var(--radius-small) 0 0;
+    overflow: hidden;
+}
+
+.card_visit-body-table-header-title {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    color: var(--light);
+    height: 40px;
+}
+
+.card_visit-body-table-items {
+    display: grid;
+    grid-template-columns: 180px repeat(3, 1fr);
+}
+
+.card_visit-body-table-items-titles {
+    border-radius: var(--radius-big) 0 0 var(--radius-big);
+    border: 1px solid var(--purple-light);
+    background: var(--glass);
+    color: var(--purple-light);
+    font-weight: 700;
+    font-size: var(--text15);
+}
+
+.card_visit-body-table-items-titles>div+div {
+    border-top: 1px solid var(--purple-light);
+}
+
+.card_visit-body-table-items-titles-title {
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.card_visit-body-table-items-items {
+    display: flex;
+    font-size: var(--text15);
+    flex-direction: column;
+}
+
+.card_visit-body-table-items-items-item {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: var(--radius-small);
+    height: 30px;
+    margin: 5px;
+}
+
+.card_visit-body-table-title {
+    font-size: var(--text13);
+    color: var(--purple-light);
+    text-align: center;
+}

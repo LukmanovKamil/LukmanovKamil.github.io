@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>FREE MOTION - Расписание</title>
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <link rel="icon" href="/assets/icons/icon.png">
+    <link rel="apple-touch-icon" href="/assets/icons/icon-calendar.png">
+    <link rel="stylesheet" href="/assets/css/styles.css">
+    <link rel="stylesheet" href="/calendar/calendar.css">
+    <script>
+        if (!location.pathname.endsWith("/calendar/login.html") && !localStorage.getItem("calendarUser")) {
+            document.documentElement.style.visibility = "hidden";
+            location.replace("/calendar/login.html");
+        }
+    </script>
+</head>
+
+<div class="topbar"></div>
+
+<div id="loader">
+    <img id="loader-logo" src="/assets/icons/icon.png">
+</div>
+
+<body style="width: max-content;">
+    <header>
+        <div class="brand">
+            <a href="#"><img class="logo" src="/assets/icons/logo.png"></a>
+            <div class="titles">
+                <p class="title">FREE MOTION</p>
+                <p class="subtitle">Расписание</p>
+            </div>
+        </div>
+        <div class="left">
+            <a href="/calendar" class="active">Расписание</a>
+            <a href="/abonements">Абонементы</a>
+            <a href="/championships">Чемпионаты</a>
+        </div>
+    </header>
+
+    <main>
+        <div class="card">
+            <div class="card-header">
+                <div class="card-header-left">
+                    <div class="card-header-left-title">1 Зал</div>
+                </div>
+            </div>
+            <div class="card-calendar alt"></div>
+        </div>
+        <div class="card">
+            <div class="card-header">
+                <div class="card-header-left">
+                    <div class="card-header-left-title">2 Зал</div>
+                </div>
+            </div>
+            <div class="card-calendar alt"></div>
+        </div>
+    </main>
+</body>
+
+<script type="module" src="/calendar/calendar.js"></script>
+
+<div class="bottombar"></div>
+
+</html>
