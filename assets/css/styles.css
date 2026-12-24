@@ -1,0 +1,138 @@
+/* Импорты */
+@import "/assets/css/header.css";
+@import "/assets/css/cards.css";
+@import "/assets/css/inputs.css";
+@import "/assets/css/modals.css";
+@import "/assets/css/popap.css";
+@import "/assets/css/loader.css";
+
+
+@font-face {
+    font-family: "TTNorms";
+    src: url("/assets/fonts/TTNorms-Regular.woff2");
+    font-weight: 400;
+}
+
+@font-face {
+    font-family: "TTNorms";
+    src: url("/assets/fonts/TTNorms-Bold.woff2");
+    font-weight: 700;
+}
+
+:root {
+    --light: #f7fcfc;
+    --dark: #171717;
+    --purple-light: #9526c0;
+    --purple-dark: #5a205a;
+    --glass: #f2f0fa;
+    --grey: #5b5b5b;
+    --border-purple: #9526c030;
+    --white: #ffffff;
+    --gradient: linear-gradient(10deg, var(--purple-dark), var(--purple-light));
+    --radius-small: 30px;
+    --radius-big: 50px;
+    --shadow: 0 5px 25px #17171710;
+    --text13: 13px;
+    --text15: 15px;
+    --text18: 18px;
+    --text22: 22px;
+    --text26: 26px;
+    --speed1: all 0.1s ease;
+    --speed3: all 0.3s ease;
+    --red: #d63a4e;
+    --red-back: #ffe0e0;
+    --orange: #f07f2e;
+    --orange-back: #fff6cc;
+    --green: #3f9e57;
+    --green-back: #e6ffe6;
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: "TTNorms";
+    text-decoration: none;
+}
+
+img {
+    display: block;
+}
+
+body {
+    background: var(--light);
+}
+
+.topbar {
+    pointer-events: none;
+    position: fixed;
+    top: 0px;
+    z-index: 999;
+    width: 100%;
+    height: 11px;
+    background: var(--purple-light);
+    mask-image: linear-gradient(to right, transparent, transparent);
+}
+
+.bottombar {
+    pointer-events: none;
+    position: fixed;
+    bottom: 0px;
+    z-index: 999;
+    width: 100%;
+    height: 11px;
+    background: var(--purple-light);
+    mask-image: linear-gradient(to right, transparent, transparent);
+}
+
+main {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 30px;
+    gap: 30px;
+}
+
+section {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+}
+
+.block {
+    display: flex;
+    gap: 30px;
+}
+
+.block.alt {
+    flex-direction: column;
+}
+
+.red {
+    color: var(--red) !important;
+    background: var(--red-back) !important;
+    border: 1px solid var(--red) !important;
+}
+
+.orange {
+    color: var(--orange) !important;
+    background: var(--orange-back) !important;
+    border: 1px solid var(--orange) !important;
+}
+
+.green {
+    color: var(--green) !important;
+    background: var(--green-back) !important;
+    border: 1px solid var(--green) !important;
+}
+
+/* Мобилка */
+@media (max-width: 480px) {
+    main {
+        padding: 10px;
+        gap: 10px;
+    }
+}

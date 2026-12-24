@@ -1,0 +1,119 @@
+main {
+    padding: 70px 0px;
+    gap: 70px;
+    width: 70%;
+    margin: 0 auto;
+}
+
+.main-titles {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.main-titles p:first-of-type {
+    color: var(--purple-light);
+    font-size: var(--text26);
+    font-weight: 700;
+    text-transform: uppercase;
+    text-align: center;
+}
+
+.main-titles p:last-of-type {
+    color: var(--purple-light);
+    font-size: var(--text22);
+    text-align: center;
+}
+
+.mobile {
+    display: none;
+}
+
+
+
+
+
+/* Мобилка */
+@media (max-width: 480px) {
+    .brand {
+        display: none;
+    }
+
+    .mobile {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 10px 0;
+        gap: 30px;
+    }
+
+    .mobile-logo {
+        height: 110px;
+    }
+
+    .mobile-brand {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .mobile-titles {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-end;
+    }
+
+    .mobile-title {
+        font-weight: 700;
+        font-size: var(--text26);
+        white-space: nowrap;
+        color: var(--light);
+    }
+
+    .mobile-subtitle {
+        font-size: var(--text15);
+        color: var(--light);
+    }
+
+    .mobile-navigate {
+        width: 100%;
+        margin: auto;
+        display: flex;
+        justify-content: space-between;
+    }
+
+    .mobile-navigate a {
+        border-radius: 100%;
+        background: var(--light);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        width: 50px;
+        height: 50px;
+    }
+
+    .mobile-navigate img {
+        width: 30px;
+        height: 30px;
+    }
+
+    .mobile-navigate a.active {
+        background: var(--purple-light);
+        box-shadow: 0 0 15px 5px var(--light);
+    }
+
+    main {
+        padding: 30px 10px;
+        gap: 30px;
+        width: 100%;
+    }
+
+    .main-titles p:first-of-type {
+        font-size: var(--text22);
+    }
+
+    .main-titles p:last-of-type {
+        font-size: var(--text18);
+    }
+}

@@ -1,0 +1,319 @@
+/* Карточка */
+.card {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+    background: var(--white);
+    padding: 30px;
+    border-radius: var(--radius-big);
+    border: 1px solid var(--glass);
+    box-shadow: var(--shadow);
+    width: 100%;
+}
+
+/* Альт */
+.card.alt {
+    position: sticky;
+    top: 100px;
+}
+
+/* Шапка карточки */
+.card-header {
+    display: flex;
+    justify-content: space-between;
+    padding: 0 15px;
+    align-items: center;
+}
+
+.card-header-left {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.card-header-center {
+    display: flex;
+    flex-direction: column;
+    margin: 0 auto;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+
+.card-header-right {
+    display: flex;
+    gap: 10px;
+}
+
+/* Заголовки */
+.card-header-left-title,
+.card-header-center-title {
+    font-size: var(--text22);
+    color: var(--purple-light);
+    font-weight: 700;
+}
+
+/* Числа серые */
+.card-header-right-value {
+    font-size: var(--text15);
+    color: var(--grey);
+}
+
+/* Дата */
+.card-header-center-date {
+    color: var(--purple-light);
+    font-size: var(--text15);
+}
+
+/* Таблица карточки */
+.card-table {
+    display: flex;
+    flex-direction: column;
+}
+
+/* Альт */
+.card-table.alt {
+    display: grid;
+    grid-template-columns: 300px;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(0, 1fr);
+    gap: 10px;
+}
+
+/* Шапка таблицы */
+.card-table-header {
+    display: grid;
+    grid-auto-columns: 1fr;
+    grid-auto-flow: column;
+    gap: 10px;
+    background: var(--glass);
+    border-radius: var(--radius-small) var(--radius-small) 0 0;
+}
+
+/* Элементы шапки */
+.card-table-header>* {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 50px;
+    color: var(--purple-light);
+    font-weight: 700;
+    font-size: var(--text15);
+}
+
+/* Альт */
+.card-table-header.alt {
+    grid-auto-flow: row;
+    gap: 0px;
+    border-radius: var(--radius-small) 0 0 var(--radius-small);
+    border: 1px solid var(--purple-light);
+}
+
+/* Элементы шапки альт */
+.card-table-header.alt>* {
+    height: auto;
+}
+
+/* Полоски альт */
+.card-table-header.alt>div+div {
+    border-top: 1px solid var(--purple-light);
+}
+
+/* Итем таблицы */
+.card-table-item {
+    display: grid;
+    text-align: center;
+    align-items: center;
+    grid-auto-columns: 1fr;
+    grid-auto-flow: column;
+    gap: 10px;
+    height: 50px;
+    border-bottom: 1px solid var(--glass);
+}
+
+@media (hover: hover) {
+    .card-table-item:hover {
+        background: var(--glass);
+    }
+}
+
+/* Альт */
+.card-table-item.alt {
+    border-radius: var(--radius-small);
+    grid-auto-flow: row;
+    height: auto;
+    gap: 0px;
+}
+
+/* Элементы альт */
+.card-table-item.alt>* {
+    margin: 10px 0;
+}
+
+/* Подвал таблицы */
+.card-table-footer {
+    display: grid;
+    text-align: center;
+    align-items: center;
+    grid-auto-columns: 1fr;
+    grid-auto-flow: column;
+    gap: 10px;
+    background: var(--glass);
+    color: var(--purple-light);
+    font-weight: 700;
+    height: 50px;
+    font-size: var(--text18);
+    border-radius: 0 0 var(--radius-small) var(--radius-small);
+    border-top: 2px solid var(--purple-light);
+}
+
+/* Календарь карточки */
+.card-calendar {
+    border: 1px solid var(--purple-light);
+    border-radius: var(--radius-small);
+    /* overflow: hidden; */
+    font-size: var(--text15);
+    display: grid;
+    grid-template-columns: 80px repeat(7, 1fr);
+}
+
+.card-calendar.alt {
+    grid-template-columns: 80px repeat(30, 110px);
+}
+
+.card-calendar-time,
+.card-calendar-date,
+.card-calendar-weeks,
+.card-calendar-days,
+.card-calendar-times,
+.card-calendar-cell {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    color: var(--purple-light);
+    background: var(--glass);
+    height: 40px;
+}
+
+/* Слово время */
+.card-calendar-time {
+    border-bottom: 1px solid var(--purple-light);
+    border-right: 1px solid var(--purple-light);
+    border-radius: var(--radius-small) 0 0 0;
+}
+
+.card-calendar-time.alt {
+    grid-column: 1;
+    grid-row: 2;
+}
+
+/* Слово дата */
+.card-calendar-date {
+    border-radius: var(--radius-small) 0 0 0;
+    border-bottom: 1px solid var(--purple-light);
+    border-right: 1px solid var(--purple-light);
+}
+
+/* Недели */
+.card-calendar-weeks {
+    border-right: 1px solid var(--purple-light);
+    border-bottom: 1px solid var(--purple-light);
+}
+
+.card-calendar-weeks.weeks-last {
+    border-radius: 0 var(--radius-small) 0 0;
+    border-right: 0;
+}
+
+/* Дни */
+.card-calendar-days {
+    flex-direction: column;
+    border-right: 1px solid var(--purple-light);
+    border-bottom: 1px solid var(--purple-light);
+    position: sticky;
+    top: 100px;
+    z-index: 10;
+}
+
+.card-calendar-days.days-last {
+    border-radius: 0 var(--radius-small) 0 0;
+    border-right: 0;
+}
+
+.card-calendar-days.today::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: var(--border-purple);
+}
+
+.open.today {
+    background: var(--border-purple);
+}
+
+/* Время */
+.card-calendar-times {
+    border-bottom: 1px solid var(--purple-light);
+    border-right: 1px solid var(--purple-light);
+    position: sticky;
+    left: 0;
+    z-index: 1;
+}
+
+.card-calendar-times.times-last {
+    border-radius: 0 0 0 var(--radius-small);
+    border-bottom: 0;
+}
+
+/* Ячейки */
+.card-calendar-cell {
+    border-radius: var(--radius-small);
+    background: var(--light);
+    border: 1px solid var(--border-purple);
+    margin: 5px;
+    color: var(--light);
+    height: 30px;
+    transition: var(--speed1);
+    cursor: pointer;
+    font-weight: 400;
+}
+
+@media (hover: hover) {
+    .card-calendar-cell:hover {
+        transform: scale(1.1);
+    }
+}
+
+.cell-active {
+    border: 1px solid var(--purple-light);
+    background: var(--border-purple);
+}
+
+
+
+
+
+/* Мобилка */
+@media (max-width: 480px) {
+
+    /* Карточка */
+    .card {
+        gap: 10px;
+        padding: 10px;
+        border-radius: var(--radius-small);
+    }
+
+    .card-calendar {
+        font-size: var(--text13);
+    }
+
+    .card-calendar.alt {
+        grid-template-columns: 60px repeat(30, 100px);
+    }
+
+    .card-calendar-days {
+        top: 90px;
+    }
+}

@@ -1,0 +1,149 @@
+header {
+    background: var(--gradient);
+    position: sticky;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px 0;
+    z-index: 999;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 30px;
+}
+
+.logo {
+    height: 80px;
+    transition: var(--speed3);
+}
+
+@media (hover: hover) {
+    .logo:hover {
+        transform: scale(1.1);
+    }
+}
+
+.titles {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+}
+
+.title {
+    font-size: var(--text22);
+    font-weight: 700;
+    color: var(--light);
+    white-space: nowrap;
+}
+
+.subtitle {
+    font-size: var(--text15);
+    color: var(--light);
+}
+
+.right,
+.left {
+    height: 80px;
+    display: flex;
+    position: absolute;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    background: var(--white);
+    border-radius: var(--radius-big);
+    padding: 0 20px;
+}
+
+.right {
+    right: 0;
+    margin-right: 30px;
+}
+
+.left {
+    left: 0;
+    margin-left: 30px;
+}
+
+.right .active,
+.left .active {
+    font-size: var(--text18);
+    font-weight: 700;
+}
+
+.right a,
+.left a {
+    font-size: var(--text15);
+    text-transform: uppercase;
+    color: var(--purple-light);
+    position: relative;
+    padding: 5px 0;
+    transition: var(--speed3);
+}
+
+@media (hover: hover) {
+
+    .right a:hover,
+    .left a:hover {
+        font-size: var(--text22);
+    }
+}
+
+.right a::before,
+.left a::before {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    height: 5px;
+    background: var(--purple-light);
+    border-radius: var(--radius-big);
+    transform: scale3d(0, 1, 1);
+    transition: var(--speed3);
+}
+
+@media (hover: hover) {
+
+    .right a:hover::before,
+    .right a.active::before,
+    .left a:hover::before,
+    .left a.active::before {
+        transform: scale3d(1, 1, 1);
+    }
+}
+
+
+
+
+
+/* Мобилка */
+@media (max-width: 480px) {
+    header {
+        background: var(--purple-light);
+        width: 100dvw;
+    }
+
+    .right,
+    .left {
+        display: none;
+    }
+
+    .brand {
+        gap: 20px;
+    }
+
+    .brand img {
+        height: 70px;
+    }
+
+    .title {
+        font-size: var(--text18);
+    }
+
+    .subtitle {
+        font-size: var(--text13);
+    }
+}

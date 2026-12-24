@@ -1,0 +1,138 @@
+/* Попап для прайса */
+#popup-price-card {
+    position: absolute;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    background: var(--white);
+    padding: 10px;
+    border-radius: var(--radius-small);
+    border: 1px solid var(--glass);
+    box-shadow: var(--shadow);
+    z-index: 100;
+}
+
+#popup-price-titles {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    text-align: center;
+}
+
+#popup-price-title {
+    font-size: var(--text18);
+    color: var(--purple-light);
+    font-weight: 700;
+}
+
+#popup-price-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+#popup-price-button {
+    height: 40px;
+}
+
+#popup-price-cancel {
+    height: 40px;
+    color: var(--light);
+    background: var(--dark);
+    opacity: 0.7;
+}
+
+@media (hover: hover) {
+    #popup-price-cancel:hover {
+        opacity: 1;
+    }
+}
+
+
+
+
+
+/* Попап для календаря */
+#popup-calendar-card {
+    position: absolute;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    background: var(--white);
+    padding: 10px;
+    border-radius: var(--radius-small);
+    border: 1px solid var(--glass);
+    box-shadow: var(--shadow);
+    z-index: 100;
+}
+
+#popup-calendar-titles {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    text-align: center;
+}
+
+#popup-calendar-title {
+    font-size: var(--text18);
+    color: var(--purple-light);
+    white-space: nowrap;
+}
+
+#popup-calendar-subtitle {
+    font-size: var(--text18);
+    color: var(--purple-light);
+    white-space: nowrap;
+}
+
+#popup-calendar-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+#popup-calendar-button,
+#popup-calendar-forbidden,
+#popup-calendar-cancel {
+    color: var(--light);
+    height: 40px;
+    opacity: 0.7;
+}
+
+#popup-calendar-forbidden,
+#popup-calendar-cancel {
+    background: var(--dark);
+}
+
+@media (hover: hover) {
+
+    #popup-calendar-button:hover,
+    #popup-calendar-forbidden:hover,
+    #popup-calendar-cancel:hover {
+        opacity: 1;
+    }
+}
+
+
+
+
+
+/* Мобилка */
+@media (max-width: 480px) {
+    #popup-calendar-title {
+        font-size: var(--text15);
+    }
+
+    #popup-calendar-subtitle {
+        font-size: var(--text15);
+    }
+
+    #popup-calendar-button {
+        font-size: var(--text13);
+    }
+
+    #popup-calendar-forbidden,
+    #popup-calendar-cancel {
+        font-size: var(--text13);
+    }
+}
