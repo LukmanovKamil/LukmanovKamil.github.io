@@ -447,10 +447,7 @@ if (!loginPage()) {
     });
 
     // Загрузчик
-    const loader = document.createElement('div');
-    loader.id = 'loader';
-    loader.innerHTML = '<img id="loader-logo" src="/assets/icons/icon.png">';
-    document.body.append(loader);
+    const loader = document.querySelector("#loader");
 
     function loading(promise) {
         loading.pending = (loading.pending || 0) + 1;
