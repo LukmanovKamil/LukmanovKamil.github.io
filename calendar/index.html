@@ -10,19 +10,9 @@
     <link rel="apple-touch-icon" href="/assets/icons/icon-calendar.png">
     <link rel="stylesheet" href="/assets/css/styles.css">
     <link rel="stylesheet" href="/calendar/calendar.css">
-    <script>
-        if (!location.pathname.endsWith("/calendar/login.html") && !localStorage.getItem("calendarUser")) {
-            document.documentElement.style.visibility = "hidden";
-            location.replace("/calendar/login.html");
-        }
-    </script>
 </head>
 
 <div class="topbar"></div>
-
-<div id="loader">
-    <img id="loader-logo" src="/assets/icons/icon.png">
-</div>
 
 <body style="width: max-content;">
     <header>
@@ -45,6 +35,7 @@
             <div class="card-header">
                 <div class="card-header-left">
                     <div class="card-header-left-title">1 Зал</div>
+                    <div class="card-header-left-sell"></div>
                 </div>
             </div>
             <div class="card-calendar alt"></div>
@@ -53,6 +44,7 @@
             <div class="card-header">
                 <div class="card-header-left">
                     <div class="card-header-left-title">2 Зал</div>
+                    <div class="card-header-left-sell"></div>
                 </div>
             </div>
             <div class="card-calendar alt"></div>

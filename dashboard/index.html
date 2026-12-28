@@ -10,19 +10,9 @@
     <link rel="apple-touch-icon" href="/assets/icons/icon-dashboard.png">
     <link rel="stylesheet" href="/assets/css/styles.css">
     <link rel="stylesheet" href="/dashboard/dashboard.css">
-    <script>
-        if (!location.pathname.endsWith("/dashboard/login.html") && !localStorage.getItem("dashboardUser")) {
-            document.documentElement.style.visibility = "hidden";
-            location.replace("/dashboard/login.html");
-        }
-    </script>
 </head>
 
 <div class="topbar"></div>
-
-<div id="loader">
-    <img id="loader-logo" src="/assets/icons/icon.png">
-</div>
 
 <body>
     <header>
@@ -42,6 +32,7 @@
         <div class="right">
             <a href="#" class="active">План</a>
             <a href="#">Цели</a>
+            <a href="/statistics">Статистика</a>
         </div>
     </header>
 

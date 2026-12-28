@@ -1,0 +1,123 @@
+section {
+    align-items: center;
+    width: 100%;
+}
+
+.block {
+    width: 100%;
+    justify-content: center;
+}
+
+.navigate {
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    background: var(--white);
+    border-radius: var(--radius-big);
+    padding: 0 20px;
+    border: 1px solid var(--glass);
+    box-shadow: var(--shadow);
+}
+
+.navigate .active {
+    font-size: var(--text18);
+    font-weight: 700;
+}
+
+.navigate div {
+    font-size: var(--text15);
+    text-transform: uppercase;
+    color: var(--purple-light);
+    position: relative;
+    padding: 5px 0;
+    transition: var(--speed3);
+    cursor: pointer;
+}
+
+@media (hover: hover) {
+
+    .navigate div:hover {
+        font-size: var(--text22);
+    }
+}
+
+.navigate div::before {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    height: 5px;
+    background: var(--purple-light);
+    border-radius: var(--radius-big);
+    transform: scale3d(0, 1, 1);
+    transition: var(--speed3);
+}
+
+@media (hover: hover) {
+
+    .navigate div:hover::before,
+    .navigate div.active::before {
+        transform: scale3d(1, 1, 1);
+    }
+}
+
+
+
+
+.teacher {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: var(--light);
+    font-size: var(--text15);
+    height: 30px;
+    border-radius: var(--radius-small);
+    transition: var(--speed1);
+    cursor: pointer;
+}
+
+@media (hover: hover) {
+    .teacher:hover {
+        transform: scale(1.1);
+    }
+}
+
+
+.navigate-teachers {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 30px;
+}
+
+
+.navigate-teacher {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: var(--light);
+    font-size: var(--text15);
+    height: 30px;
+    border-radius: var(--radius-small);
+    transition: var(--speed1);
+    padding: 0 10px;
+    cursor: pointer;
+}
+
+
+.navigate-teacher.active {
+    transform: scale(1.1);
+}
+
+.navigate-teacher:not(.active) {
+    opacity: 0.3;
+}
+
+@media (hover: hover) {
+    .navigate-teacher:hover {
+        transform: scale(1.2);
+        opacity: 1;
+    }
+}

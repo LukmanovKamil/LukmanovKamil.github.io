@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>FREE MOTION - Статистика</title>
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <link rel="icon" href="/assets/icons/icon.png">
+    <link rel="apple-touch-icon" href="/assets/icons/icon.png">
+    <link rel="stylesheet" href="/assets/css/styles.css">
+    <link rel="stylesheet" href="/statistics/statistics.css">
+</head>
+
+<div class="topbar"></div>
+
+<body>
+    <header>
+        <div class="brand">
+            <a href="#"><img class="logo" src="/assets/icons/logo.png"></a>
+            <div class="titles">
+                <p class="title">FREE MOTION</p>
+                <p class="subtitle">Статистика</p>
+            </div>
+        </div>
+        <div class="left">
+            <a href="/calendar">Расписание</a>
+            <a href="/abonements">Абонементы</a>
+            <a href="/championships">Чемпионаты</a>
+            <a href="/">Cайт</a>
+        </div>
+        <div class="right">
+            <a href="/dashboard">План</a>
+            <a href="/dashboard">Цели</a>
+            <a href="#" class="active">Статистика</a>
+        </div>
+    </header>
+
+    <main>
+        <div class="block">
+            <div class="navigate">
+                <div class="active">Общая</div>
+            </div>
+            <div class="navigate">
+                <div>Сентябрь</div>
+                <div>Октябрь</div>
+                <div>Ноябрь</div>
+                <div>Декабрь</div>
+                <div>Январь</div>
+                <div>Февраль</div>
+                <div>Март</div>
+                <div>Апрель</div>
+                <div>Май</div>
+            </div>
+        </div>
+        <section>
+            <div class="block">
+                <div class="navigate-teachers"></div>
+            </div>
+            <div class="block">
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-header-left">
+                            <div class="card-header-left-title">Ученики</div>
+                        </div>
+                        <div class="card-header-right">
+                            <div class="card-header-right-value"></div>
+                        </div>
+                    </div>
+                    <div class="card-table">
+                        <div id="table-line-1"></div>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-header-left">
+                            <div class="card-header-left-title">Стоимость</div>
+                        </div>
+                        <div class="card-header-right">
+                            <div class="card-header-right-value"></div>
+                        </div>
+                    </div>
+                    <div class="card-table">
+                        <div id="table-line-2"></div>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-header-left">
+                            <div class="card-header-left-title">Оплачено</div>
+                        </div>
+                        <div class="card-header-right">
+                            <div class="card-header-right-value"></div>
+                        </div>
+                    </div>
+                    <div class="card-table">
+                        <div id="table-line-3"></div>
+                    </div>
+                </div>
+            </div>
+            <div class="block">
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-header-left">
+                            <div class="card-header-left-title">Осталось</div>
+                        </div>
+                        <div class="card-header-right">
+                            <div class="card-header-right-value"></div>
+                        </div>
+                    </div>
+                    <div class="card-table">
+                        <div id="table-line-4"></div>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-header-left">
+                            <div class="card-header-left-title">Доход</div>
+                        </div>
+                        <div class="card-header-right">
+                            <div class="card-header-right-value"></div>
+                        </div>
+                    </div>
+                    <div class="card-table">
+                        <div id="table-line-5"></div>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-header-left">
+                            <div class="card-header-left-title">Расход</div>
+                        </div>
+                        <div class="card-header-right">
+                            <div class="card-header-right-value"></div>
+                        </div>
+                    </div>
+                    <div class="card-table">
+                        <div id="table-line-6"></div>
+                    </div>
+                </div>
+            </div>
+            <div class="block">
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-header-left">
+                            <div class="card-header-left-title">Налог</div>
+                        </div>
+                        <div class="card-header-right">
+                            <div class="card-header-right-value"></div>
+                        </div>
+                    </div>
+                    <div class="card-table">
+                        <div id="table-line-7"></div>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-header-left">
+                            <div class="card-header-left-title">Аренда</div>
+                        </div>
+                        <div class="card-header-right">
+                            <div class="card-header-right-value"></div>
+                        </div>
+                    </div>
+                    <div class="card-table">
+                        <div id="table-line-8"></div>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-header-left">
+                            <div class="card-header-left-title">Процент</div>
+                        </div>
+                        <div class="card-header-right">
+                            <div class="card-header-right-value"></div>
+                        </div>
+                    </div>
+                    <div class="card-table">
+                        <div id="table-line-9"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section>
+            <div class="block">
+                <div class="card" style="flex: 1 15%;">
+                    <div class="card-header">
+                        <div class="card-header-left">
+                            <div class="card-header-left-title">Сентябрь</div>
+                        </div>
+                    </div>
+                    <div class="card-table">
+                        <div class="card-table-header">
+                            <div>Имя</div>
+                        </div>
+                        <div class="card-table-footer">
+                            <div>Всего</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="card" style="flex: 1 45%;">
+                    <div class="card-header">
+                        <div class="card-header-left">
+                            <div class="card-header-left-title">Итоги</div>
+                        </div>
+                    </div>
+                    <div class="card-table">
+                        <div class="card-table-header">
+                            <div>Ученики</div>
+                            <div>Стоимость</div>
+                            <div>Оплачено</div>
+                            <div>Осталось</div>
+                            <div>Доход</div>
+                            <div>Расход</div>
+                        </div>
+                        <div class="card-table-footer">
+                            <div>0</div>
+                            <div>0</div>
+                            <div>0</div>
+                            <div>0</div>
+                            <div>0</div>
+                            <div>0</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="card" style="flex: 1 40%;">
+                    <div class="card-header">
+                        <div class="card-header-left">
+                            <div class="card-header-left-title">Расходы</div>
+                        </div>
+                    </div>
+                    <div class="card-table">
+                        <div class="card-table-header">
+                            <div>Налог</div>
+                            <div>Аренда</div>
+                            <div>Процент</div>
+                            <div>Вода</div>
+                            <div>Ремонт</div>
+                        </div>
+                        <div class="card-table-footer">
+                            <div>0</div>
+                            <div>0</div>
+                            <div>0</div>
+                            <div>0</div>
+                            <div>0</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="block">
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-header-left">
+                            <div class="card-header-left-title">Ученики</div>
+                        </div>
+                    </div>
+                    <div class="card-table">
+                        <div id="table-ring-1"></div>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-header-left">
+                            <div class="card-header-left-title">Стоимость</div>
+                        </div>
+                    </div>
+                    <div class="card-table">
+                        <div id="table-ring-2"></div>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-header-left">
+                            <div class="card-header-left-title">Оплачено</div>
+                        </div>
+                    </div>
+                    <div class="card-table">
+                        <div id="table-ring-3"></div>
+                    </div>
+                </div>
+            </div>
+            <div class="block">
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-header-left">
+                            <div class="card-header-left-title">Осталось</div>
+                        </div>
+                    </div>
+                    <div class="card-table">
+                        <div id="table-ring-4"></div>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-header-left">
+                            <div class="card-header-left-title">Доход</div>
+                        </div>
+                    </div>
+                    <div class="card-table">
+                        <div id="table-ring-5"></div>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-header-left">
+                            <div class="card-header-left-title">Расход</div>
+                        </div>
+                    </div>
+                    <div class="card-table">
+                        <div id="table-ring-6"></div>
+                    </div>
+                </div>
+            </div>
+            <div class="block">
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-header-left">
+                            <div class="card-header-left-title">Налог</div>
+                        </div>
+                    </div>
+                    <div class="card-table">
+                        <div id="table-ring-7"></div>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-header-left">
+                            <div class="card-header-left-title">Аренда</div>
+                        </div>
+                    </div>
+                    <div class="card-table">
+                        <div id="table-ring-8"></div>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-header-left">
+                            <div class="card-header-left-title">Процент</div>
+                        </div>
+                    </div>
+                    <div class="card-table">
+                        <div id="table-ring-9"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+</body>
+
+<script type="module" src="/statistics/statistics.js"></script>
+
+<div class="bottombar"></div>
+
+</html>

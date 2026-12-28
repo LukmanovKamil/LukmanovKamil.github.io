@@ -10,12 +10,6 @@
     <link rel="apple-touch-icon" href="/assets/icons/icon-championships.png">
     <link rel="stylesheet" href="/assets/css/styles.css">
     <link rel="stylesheet" href="/assets/css/login.css">
-    <script>
-        if (localStorage.getItem("championshipsUser")) {
-            document.documentElement.style.visibility = "hidden";
-            location.replace("/championships");
-        }
-    </script>
 </head>
 
 <div class="topbar"></div>
@@ -43,7 +37,7 @@
                     </div>
                     <button type="submit">Войти</button>
                 </div>
-                <p class="error">Неверный логин или пароль</p>
+                <p class="error"></p>
             </form>
         </div>
     </main>

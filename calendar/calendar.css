@@ -6,3 +6,23 @@
 .card-calendar-days.days-last {
     border-radius: 0;
 }
+
+.card-calendar-cell.now {
+    box-shadow: inset 0 0 20px 5px var(--dark);
+}
+
+.card-header-left {
+    flex-direction: row;
+}
+
+.card-header-left-sell-clone {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--light);
+    border-radius: var(--radius-small);
+    font-size: var(--text15);
+    border: 1px solid var(--border-purple);
+    width: 100px;
+    height: 30px;
+}
