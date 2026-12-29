@@ -638,7 +638,12 @@ if (!loginPage()) {
         updateCardCounts()
     }
 
-
+    document.querySelector(".stat").addEventListener("click", () => {
+        const user = localStorage.getItem("User");
+        location.href = user
+            ? `/statistics/?user=${user}`
+            : "/statistics/login.html";
+    });
 
 
 

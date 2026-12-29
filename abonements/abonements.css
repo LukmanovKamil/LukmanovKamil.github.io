@@ -40,7 +40,11 @@ main {
 }
 
 .block:last-of-type .card {
-    gap: 10px;
+    gap: 5px;
+}
+
+.card-header-left {
+    align-items: flex-start;
 }
 
 .card-header-center-title {
@@ -137,7 +141,7 @@ main {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
     grid-template-rows: repeat(11, 1fr);
-    gap: 10px;
+    gap: 5px;
     aspect-ratio: 10 / 8;
 }
 
@@ -176,6 +180,10 @@ main {
 
 .results-number6 {
     grid-area: 10 / 1 / 12 / 5;
+}
+
+.stat {
+    height: 40px;
 }
 
 .results-number1-title,
@@ -222,7 +230,7 @@ main {
     text-align: center;
     grid-template-columns: 1fr 1fr;
     color: var(--purple-light);
-    padding: 10px 0px;
+    padding: 5px 0px;
     align-items: center;
     font-size: var(--text15);
 }

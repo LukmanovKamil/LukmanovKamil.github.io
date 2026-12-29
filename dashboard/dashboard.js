@@ -396,11 +396,18 @@ if (!loginPage()) {
     const links = document.querySelectorAll('header .right a');
     const sections = document.querySelectorAll('main > section');
 
+    // Активная секция для статистики
+    const activeIndex = Math.max(0, [...links].findIndex(
+        l => l.textContent.trim() === decodeURIComponent(location.hash.slice(1))
+    ));
+
     sections.forEach((section, i) => {
-        section.style.display = i === 0 ? '' : 'none';
+        section.style.display = i === activeIndex ? '' : 'none';
     });
 
     links.forEach((link, i) => {
+        link.classList.toggle('active', i === activeIndex);
+
         link.addEventListener('click', () => {
             links.forEach(l => l.classList.remove('active'));
             link.classList.add('active');
@@ -408,8 +415,11 @@ if (!loginPage()) {
             sections.forEach((section, j) => {
                 section.style.display = i === j ? '' : 'none';
             });
+
+            history.replaceState(null, '', '#' + link.textContent.trim());
         });
     });
+
 
 
 
@@ -1384,132 +1394,132 @@ if (!loginPage()) {
 
     // Создание картинки целей педагогов
     const VISIT_HTML = `
-<div class="card_visit">
-    <div class="card_visit-header">
-        <div class="card_visit-header-top">
-            <img class="card_visit-header-top-avatar" src="/assets/icons/logo.png">
-            <div class="card_visit-header-top-user">Free Motion</div>
-        </div>
-        <img class="card_visit-logo" src="/assets/icons/logo.png">
-        <div class="card_visit-header-bottom">
-            <div class="card_visit-header-bottom-title">Удержание</div>
-            <div class="card_visit-header-bottom-table">
-                <div class="card_visit-header-bottom-table-item">
-                    <div class="card_visit-header-bottom-table-item-title">Текущее</div>
-                    <div class="card_visit-header-bottom-table-item-value">0%</div>
-                </div>
-                <div class="card_visit-header-bottom-table-item">
-                    <div class="card_visit-header-bottom-table-item-title">Улучшение</div>
-                    <div class="card_visit-header-bottom-table-item-value">0%</div>
-                </div>
+    <div class="card_visit">
+        <div class="card_visit-header">
+            <div class="card_visit-header-top">
+                <img class="card_visit-header-top-avatar" src="/assets/icons/logo.png">
+                <div class="card_visit-header-top-user">Free Motion</div>
             </div>
-        </div>
-    </div>
-    <div class="card_visit-body">
-        <div class="card_visit-body-top">
-            <div class="card_visit-body-title">Цели</div>
-            <div class="card_visit-body-table">
-                <div class="card_visit-body-table-header">
-                    <div class="card_visit-body-table-header-title"></div>
-                    <div class="card_visit-body-table-header-title" style="background: var(--red); border-radius: var(--radius-small) 0 0 0;">Выйти в ноль</div>
-                    <div class="card_visit-body-table-header-title" style="background: var(--orange)">Нормально</div>
-                    <div class="card_visit-body-table-header-title" style="background: var(--green); border-radius: 0 var(--radius-small) 0 0;">Отлично</div>
-                </div>
-                <div class="card_visit-body-table-items">
-                    <div class="card_visit-body-table-items-titles">
-                        <div class="card_visit-body-table-items-titles-title">Ученики</div>
-                        <div class="card_visit-body-table-items-titles-title">Выручка</div>
-                        <div class="card_visit-body-table-items-titles-title">Налог</div>
-                        <div class="card_visit-body-table-items-titles-title">Аренда</div>
-                        <div class="card_visit-body-table-items-titles-title">Процент</div>
-                        <div class="card_visit-body-table-items-titles-title">Вода</div>
-                        <div class="card_visit-body-table-items-titles-title">Ремонт</div>
-                        <div class="card_visit-body-table-items-titles-title">Расходы</div>
-                        <div class="card_visit-body-table-items-titles-title">Чистый доход</div>
+            <img class="card_visit-logo" src="/assets/icons/logo.png">
+            <div class="card_visit-header-bottom">
+                <div class="card_visit-header-bottom-title">Удержание</div>
+                <div class="card_visit-header-bottom-table">
+                    <div class="card_visit-header-bottom-table-item">
+                        <div class="card_visit-header-bottom-table-item-title">Текущее</div>
+                        <div class="card_visit-header-bottom-table-item-value">0%</div>
                     </div>
-                    <div class="card_visit-body-table-items-items">
-                        <div class="card_visit-body-table-items-items-item red">0</div>
-                        <div class="card_visit-body-table-items-items-item red">0</div>
-                        <div class="card_visit-body-table-items-items-item" style="background: var(--light); border: 1px solid var(--glass); color: var(--red);">0</div>
-                        <div class="card_visit-body-table-items-items-item" style="background: var(--light); border: 1px solid var(--glass); color: var(--red);">0</div>
-                        <div class="card_visit-body-table-items-items-item" style="background: var(--light); border: 1px solid var(--glass); color: var(--red);">0</div>
-                        <div class="card_visit-body-table-items-items-item" style="background: var(--light); border: 1px solid var(--glass); color: var(--red);">0</div>
-                        <div class="card_visit-body-table-items-items-item" style="background: var(--light); border: 1px solid var(--glass); color: var(--red);">0</div>
-                        <div class="card_visit-body-table-items-items-item red">0</div>
-                        <div class="card_visit-body-table-items-items-item red">0</div>
-                    </div>
-                    <div class="card_visit-body-table-items-items">
-                        <div class="card_visit-body-table-items-items-item orange">0</div>
-                        <div class="card_visit-body-table-items-items-item orange">0</div>
-                        <div class="card_visit-body-table-items-items-item" style="background: var(--light); border: 1px solid var(--glass); color: var(--orange);">0</div>
-                        <div class="card_visit-body-table-items-items-item" style="background: var(--light); border: 1px solid var(--glass); color: var(--orange);">0</div>
-                        <div class="card_visit-body-table-items-items-item" style="background: var(--light); border: 1px solid var(--glass); color: var(--orange);">0</div>
-                        <div class="card_visit-body-table-items-items-item" style="background: var(--light); border: 1px solid var(--glass); color: var(--orange);">0</div>
-                        <div class="card_visit-body-table-items-items-item" style="background: var(--light); border: 1px solid var(--glass); color: var(--orange);">0</div>
-                        <div class="card_visit-body-table-items-items-item orange">0</div>
-                        <div class="card_visit-body-table-items-items-item orange">0</div>
-                    </div>
-                    <div class="card_visit-body-table-items-items">
-                        <div class="card_visit-body-table-items-items-item green">0</div>
-                        <div class="card_visit-body-table-items-items-item green">0</div>
-                        <div class="card_visit-body-table-items-items-item" style="background: var(--light); border: 1px solid var(--glass); color: var(--green);">0</div>
-                        <div class="card_visit-body-table-items-items-item" style="background: var(--light); border: 1px solid var(--glass); color: var(--green);">0</div>
-                        <div class="card_visit-body-table-items-items-item" style="background: var(--light); border: 1px solid var(--glass); color: var(--green);">0</div>
-                        <div class="card_visit-body-table-items-items-item" style="background: var(--light); border: 1px solid var(--glass); color: var(--green);">0</div>
-                        <div class="card_visit-body-table-items-items-item" style="background: var(--light); border: 1px solid var(--glass); color: var(--green);">0</div>
-                        <div class="card_visit-body-table-items-items-item green">0</div>
-                        <div class="card_visit-body-table-items-items-item green">0</div>
+                    <div class="card_visit-header-bottom-table-item">
+                        <div class="card_visit-header-bottom-table-item-title">Улучшение</div>
+                        <div class="card_visit-header-bottom-table-item-value">0%</div>
                     </div>
                 </div>
             </div>
         </div>
-        <div class="card_visit-body-bottom">
-            <div class="card_visit-body-title">Прогноз до июня</div>
-            <div class="card_visit-body-table-bottom">
-                <div class="card_visit-body-table-title">С удержанием учеников</div>
-                <div class="card_visit-body-table-items">
-                    <div class="card_visit-body-table-items-titles">
-                        <div class="card_visit-body-table-items-titles-title">Текущее</div>
-                        <div class="card_visit-body-table-items-titles-title">Улучшение</div>
+        <div class="card_visit-body">
+            <div class="card_visit-body-top">
+                <div class="card_visit-body-title">Цели</div>
+                <div class="card_visit-body-table">
+                    <div class="card_visit-body-table-header">
+                        <div class="card_visit-body-table-header-title"></div>
+                        <div class="card_visit-body-table-header-title" style="background: var(--red); border-radius: var(--radius-small) 0 0 0;">Выйти в ноль</div>
+                        <div class="card_visit-body-table-header-title" style="background: var(--orange)">Нормально</div>
+                        <div class="card_visit-body-table-header-title" style="background: var(--green); border-radius: 0 var(--radius-small) 0 0;">Отлично</div>
                     </div>
-                    <div class="card_visit-body-table-items-items">
-                        <div class="card_visit-body-table-items-items-item" style="background: var(--light); border: 1px solid var(--glass); color: var(--red);">0</div>
-                        <div class="card_visit-body-table-items-items-item" style="background: var(--light); border: 1px solid var(--glass); color: var(--red);">0</div>
-                    </div>
-                    <div class="card_visit-body-table-items-items">
-                        <div class="card_visit-body-table-items-items-item" style="background: var(--light); border: 1px solid var(--glass); color: var(--orange);">0</div>
-                        <div class="card_visit-body-table-items-items-item" style="background: var(--light); border: 1px solid var(--glass); color: var(--orange);">0</div>
-                    </div>
-                    <div class="card_visit-body-table-items-items">
-                        <div class="card_visit-body-table-items-items-item" style="background: var(--light); border: 1px solid var(--glass); color: var(--green);">0</div>
-                        <div class="card_visit-body-table-items-items-item" style="background: var(--light); border: 1px solid var(--glass); color: var(--green);">0</div>
+                    <div class="card_visit-body-table-items">
+                        <div class="card_visit-body-table-items-titles">
+                            <div class="card_visit-body-table-items-titles-title">Ученики</div>
+                            <div class="card_visit-body-table-items-titles-title">Выручка</div>
+                            <div class="card_visit-body-table-items-titles-title">Налог</div>
+                            <div class="card_visit-body-table-items-titles-title">Аренда</div>
+                            <div class="card_visit-body-table-items-titles-title">Процент</div>
+                            <div class="card_visit-body-table-items-titles-title">Вода</div>
+                            <div class="card_visit-body-table-items-titles-title">Ремонт</div>
+                            <div class="card_visit-body-table-items-titles-title">Расходы</div>
+                            <div class="card_visit-body-table-items-titles-title">Чистый доход</div>
+                        </div>
+                        <div class="card_visit-body-table-items-items">
+                            <div class="card_visit-body-table-items-items-item red">0</div>
+                            <div class="card_visit-body-table-items-items-item red">0</div>
+                            <div class="card_visit-body-table-items-items-item" style="background: var(--light); border: 1px solid var(--glass); color: var(--red);">0</div>
+                            <div class="card_visit-body-table-items-items-item" style="background: var(--light); border: 1px solid var(--glass); color: var(--red);">0</div>
+                            <div class="card_visit-body-table-items-items-item" style="background: var(--light); border: 1px solid var(--glass); color: var(--red);">0</div>
+                            <div class="card_visit-body-table-items-items-item" style="background: var(--light); border: 1px solid var(--glass); color: var(--red);">0</div>
+                            <div class="card_visit-body-table-items-items-item" style="background: var(--light); border: 1px solid var(--glass); color: var(--red);">0</div>
+                            <div class="card_visit-body-table-items-items-item red">0</div>
+                            <div class="card_visit-body-table-items-items-item red">0</div>
+                        </div>
+                        <div class="card_visit-body-table-items-items">
+                            <div class="card_visit-body-table-items-items-item orange">0</div>
+                            <div class="card_visit-body-table-items-items-item orange">0</div>
+                            <div class="card_visit-body-table-items-items-item" style="background: var(--light); border: 1px solid var(--glass); color: var(--orange);">0</div>
+                            <div class="card_visit-body-table-items-items-item" style="background: var(--light); border: 1px solid var(--glass); color: var(--orange);">0</div>
+                            <div class="card_visit-body-table-items-items-item" style="background: var(--light); border: 1px solid var(--glass); color: var(--orange);">0</div>
+                            <div class="card_visit-body-table-items-items-item" style="background: var(--light); border: 1px solid var(--glass); color: var(--orange);">0</div>
+                            <div class="card_visit-body-table-items-items-item" style="background: var(--light); border: 1px solid var(--glass); color: var(--orange);">0</div>
+                            <div class="card_visit-body-table-items-items-item orange">0</div>
+                            <div class="card_visit-body-table-items-items-item orange">0</div>
+                        </div>
+                        <div class="card_visit-body-table-items-items">
+                            <div class="card_visit-body-table-items-items-item green">0</div>
+                            <div class="card_visit-body-table-items-items-item green">0</div>
+                            <div class="card_visit-body-table-items-items-item" style="background: var(--light); border: 1px solid var(--glass); color: var(--green);">0</div>
+                            <div class="card_visit-body-table-items-items-item" style="background: var(--light); border: 1px solid var(--glass); color: var(--green);">0</div>
+                            <div class="card_visit-body-table-items-items-item" style="background: var(--light); border: 1px solid var(--glass); color: var(--green);">0</div>
+                            <div class="card_visit-body-table-items-items-item" style="background: var(--light); border: 1px solid var(--glass); color: var(--green);">0</div>
+                            <div class="card_visit-body-table-items-items-item" style="background: var(--light); border: 1px solid var(--glass); color: var(--green);">0</div>
+                            <div class="card_visit-body-table-items-items-item green">0</div>
+                            <div class="card_visit-body-table-items-items-item green">0</div>
+                        </div>
                     </div>
                 </div>
             </div>
-            <div class="card_visit-body-table-bottom">
-                <div class="card_visit-body-table-title">С удержанием учеников на пробное</div>
-                <div class="card_visit-body-table-items">
-                    <div class="card_visit-body-table-items-titles">
-                        <div class="card_visit-body-table-items-titles-title">Текущее</div>
-                        <div class="card_visit-body-table-items-titles-title">Улучшение</div>
+            <div class="card_visit-body-bottom">
+                <div class="card_visit-body-title">Прогноз до июня</div>
+                <div class="card_visit-body-table-bottom">
+                    <div class="card_visit-body-table-title">С удержанием учеников</div>
+                    <div class="card_visit-body-table-items">
+                        <div class="card_visit-body-table-items-titles">
+                            <div class="card_visit-body-table-items-titles-title">Текущее</div>
+                            <div class="card_visit-body-table-items-titles-title">Улучшение</div>
+                        </div>
+                        <div class="card_visit-body-table-items-items">
+                            <div class="card_visit-body-table-items-items-item" style="background: var(--light); border: 1px solid var(--glass); color: var(--red);">0</div>
+                            <div class="card_visit-body-table-items-items-item" style="background: var(--light); border: 1px solid var(--glass); color: var(--red);">0</div>
+                        </div>
+                        <div class="card_visit-body-table-items-items">
+                            <div class="card_visit-body-table-items-items-item" style="background: var(--light); border: 1px solid var(--glass); color: var(--orange);">0</div>
+                            <div class="card_visit-body-table-items-items-item" style="background: var(--light); border: 1px solid var(--glass); color: var(--orange);">0</div>
+                        </div>
+                        <div class="card_visit-body-table-items-items">
+                            <div class="card_visit-body-table-items-items-item" style="background: var(--light); border: 1px solid var(--glass); color: var(--green);">0</div>
+                            <div class="card_visit-body-table-items-items-item" style="background: var(--light); border: 1px solid var(--glass); color: var(--green);">0</div>
+                        </div>
                     </div>
-                    <div class="card_visit-body-table-items-items">
-                        <div class="card_visit-body-table-items-items-item" style="background: var(--light); border: 1px solid var(--glass); color: var(--red);">0</div>
-                        <div class="card_visit-body-table-items-items-item" style="background: var(--light); border: 1px solid var(--glass); color: var(--red);">0</div>
-                    </div>
-                    <div class="card_visit-body-table-items-items">
-                        <div class="card_visit-body-table-items-items-item" style="background: var(--light); border: 1px solid var(--glass); color: var(--orange);">0</div>
-                        <div class="card_visit-body-table-items-items-item" style="background: var(--light); border: 1px solid var(--glass); color: var(--orange);">0</div>
-                    </div>
-                    <div class="card_visit-body-table-items-items">
-                        <div class="card_visit-body-table-items-items-item" style="background: var(--light); border: 1px solid var(--glass); color: var(--green);">0</div>
-                        <div class="card_visit-body-table-items-items-item" style="background: var(--light); border: 1px solid var(--glass); color: var(--green);">0</div>
+                </div>
+                <div class="card_visit-body-table-bottom">
+                    <div class="card_visit-body-table-title">С удержанием учеников на пробное</div>
+                    <div class="card_visit-body-table-items">
+                        <div class="card_visit-body-table-items-titles">
+                            <div class="card_visit-body-table-items-titles-title">Текущее</div>
+                            <div class="card_visit-body-table-items-titles-title">Улучшение</div>
+                        </div>
+                        <div class="card_visit-body-table-items-items">
+                            <div class="card_visit-body-table-items-items-item" style="background: var(--light); border: 1px solid var(--glass); color: var(--red);">0</div>
+                            <div class="card_visit-body-table-items-items-item" style="background: var(--light); border: 1px solid var(--glass); color: var(--red);">0</div>
+                        </div>
+                        <div class="card_visit-body-table-items-items">
+                            <div class="card_visit-body-table-items-items-item" style="background: var(--light); border: 1px solid var(--glass); color: var(--orange);">0</div>
+                            <div class="card_visit-body-table-items-items-item" style="background: var(--light); border: 1px solid var(--glass); color: var(--orange);">0</div>
+                        </div>
+                        <div class="card_visit-body-table-items-items">
+                            <div class="card_visit-body-table-items-items-item" style="background: var(--light); border: 1px solid var(--glass); color: var(--green);">0</div>
+                            <div class="card_visit-body-table-items-items-item" style="background: var(--light); border: 1px solid var(--glass); color: var(--green);">0</div>
+                        </div>
                     </div>
                 </div>
             </div>
         </div>
-    </div>
-</div>`;
+    </div>`;
 
     function buildVisit() {
         const visit = document.createElement('div');

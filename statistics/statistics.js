@@ -1,4 +1,5 @@
 import { Modal } from "/assets/components/modal.js";
+import { toPng } from 'https://cdn.jsdelivr.net/npm/html-to-image@1.11.13/+esm';
 
 // Подключение к базе
 import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-app.js";
@@ -43,20 +44,43 @@ const clearUser = () => {
     location.replace("/statistics/login.html");
 };
 
+// Режим просмотра: страница открыта с ?user=логин
+const viewUser = new URLSearchParams(location.search).get('user') || '';
+const viewTeacher = teachers.find(t => t.user === viewUser) || null;
+// педагог — только свой режим, админ — свой или чей-то конкретный
+const viewMode = Boolean(viewTeacher) &&
+    (getRole() === 'teacher' || getRole() === 'admin');
+
 // Проверка перенаправления
 const loginPage = () =>
     location.pathname === "/" ||
     location.pathname.endsWith("/statistics/login.html");
 
 if (loginPage()) {
-    if (getUser() && roles.includes(getRole())) {
+    // уже вошедший педагог всегда попадает в свой режим просмотра
+    if (getUser() && getRole() === "teacher") {
+        location.replace(`/statistics/?user=${getUser()}`);
+    } else if (getUser() && roles.includes(getRole())) {
         location.replace("/statistics");
     }
 } else {
-    if (!getUser() || !roles.includes(getRole())) {
-        location.replace("/statistics/login.html");
+    // педагог уже в своём режиме просмотра — оставляем на месте
+    const onOwnView = getRole() === "teacher" && viewTeacher && viewTeacher.user === getUser();
+
+    if (!onOwnView && (!getUser() || !roles.includes(getRole()))) {
+        if (getRole() === "teacher") {
+            // педагог на общей странице? — сразу в его собственный режим
+            location.replace(`/statistics/?user=${getUser()}`);
+        } else {
+            // гость — на логин, запомнив, чью статистику хотели посмотреть
+            const query = viewTeacher ? `?user=${viewTeacher.user}` : "";
+            location.replace("/statistics/login.html" + query);
+        }
     }
+
 }
+
+
 
 // Проверка входа
 if (loginPage()) {
@@ -73,15 +97,22 @@ if (loginPage()) {
             return;
         }
 
-        if (!roles.includes(user.admin ? "admin" : "teacher")) {
+        if (!user.admin && !user.teacher) {
             document.querySelector(".error").classList.add("active");
             document.querySelector(".error").textContent = "Доступ запрещён";
             return;
         }
 
         setUser(user.user);
+        // Role — старшая роль: есть админ, значит админ
         setRole(user.admin ? "admin" : "teacher");
-        location.replace("/statistics");
+
+        if (user.admin) {
+            location.replace("/statistics");
+        } else {
+            // педагог без админки — всегда только своя статистика
+            location.replace(`/statistics/?user=${user.user}`);
+        }
     });
 
     // Исчезновение ошибки
@@ -122,6 +153,33 @@ if (!loginPage()) {
     const cardResults = sections[1]?.querySelectorAll('.card')[1];
     const cardExpenses = sections[1]?.querySelectorAll('.card')[2];
 
+    // Индекс педагога в режиме просмотра
+    const viewIdx = viewTeacher ? teachers.indexOf(viewTeacher) : -1;
+
+    // Режим просмотра: прячем шапку и навигацию по педагогам,
+    // подсвечиваем своего и красим заголовки в его цвет
+    if (viewMode) {
+        document.body.classList.add("view");
+
+        sections[0].querySelectorAll('.card-header-left-title').forEach(title => {
+            title.style.color = viewTeacher.color;
+        });
+
+        // шапку прячем прямо из JS — CSS-правило больше не нужно
+        // document.querySelector('header')?.style.setProperty('display', 'none');
+        // полку с месяцами (Общее / Сентябрь / ...) — это первый блок
+        document.querySelector('.block')?.style.setProperty('display', 'none');
+        // блок навигации по педагогам — спрятать целиком
+        navigateTeachers.parentElement.style.display = 'none';
+    }
+
+
+
+
+
+
+
+
 
 
 
@@ -133,6 +191,15 @@ if (!loginPage()) {
         teacherName.className = 'navigate-teacher';
         teacherName.textContent = teacher.name;
         teacherName.style.background = teacher.color;
+
+        // в режиме просмотра подсвечиваем своего педагога —
+        // раньше это не срабатывало: навигация ещё не была сгенерирована
+        if (viewMode) {
+            [...navigateTeachers.querySelectorAll('.navigate-teacher')]
+                .find(div => div.textContent === viewTeacher.name)
+                ?.classList.add('active');
+        }
+
 
         navigateTeachers.appendChild(teacherName);
     });
@@ -284,6 +351,7 @@ if (!loginPage()) {
 
 
     document.addEventListener("click", async e => {
+        if (viewMode) return; // в режиме просмотра сохранять нельзя
         const teacherName = e.target.closest(".teacher");
         if (!teacherName) return;
 
@@ -319,6 +387,13 @@ if (!loginPage()) {
         teachers.forEach((teacher, i) => {
             const stats = data[teacher.user] || {};
 
+            // в режиме просмотра чужие строки прячем и вообще не заполняем
+            if (viewMode && teacher.user !== viewUser) {
+                resultRows[i].style.display = 'none';
+                expenseRows[i].style.display = 'none';
+                return;
+            }
+
             resultRows[i].querySelectorAll("input").forEach((input, j) => {
                 input.value = stats[resultName[j]] ?? 0;
             });
@@ -348,6 +423,63 @@ if (!loginPage()) {
         });
     }
 
+    // Кнопка «Скачать» — снимок того, что сейчас на экране
+    const snapshotButton = document.querySelector('.snapshot');
+
+    snapshotButton.addEventListener('click', async () => {
+        // общая вкладка → только диаграммы, месяц → карточки + диаграммы
+        const isCommon = sections[0].style.display !== 'none';
+        const target = isCommon ? sections[0] : sections[1];
+
+        // html-to-image видит только атрибуты, а не input.value — дублируем
+        const inputs = target.querySelectorAll('input');
+        inputs.forEach(input => input.setAttribute('value', input.value));
+
+        await document.fonts.ready;
+
+        // градиенты и тени колец живут в отдельном скрытом svg — на время снимка
+        // переносим его внутрь снимаемого узла, иначе на PNG они потеряются
+        const defsSvg = updateRings.defsSvg;
+        const defsParent = defsSvg?.parentNode;
+        if (defsSvg) target.appendChild(defsSvg);
+
+        const targetBg = getComputedStyle(target).backgroundColor;
+        const bodyBg = getComputedStyle(document.body).backgroundColor;
+        const backgroundColor = targetBg === 'rgba(0, 0, 0, 0)' ? bodyBg : targetBg;
+
+        try {
+            // отступ вокруг снимка — как паддинг у main, чтобы карточки не липли к краю PNG
+            const pad = parseFloat(getComputedStyle(document.querySelector('main')).paddingTop) || 30;
+
+            const rect = target.getBoundingClientRect();
+            const dataUrl = await toPng(target, {
+                pixelRatio: 2,
+                backgroundColor,
+                style: {
+                    padding: `${pad}px`,
+                    boxSizing: 'border-box',
+                },
+                width: Math.round(rect.width + pad * 2),
+                height: Math.round(rect.height + pad * 2),
+            });
+
+            // имя файла: на месяце — месяц, на общей — имя активного педагога, иначе «Общая»
+            const name = isCommon
+                ? navigateTeachers.querySelector('.active')?.textContent || 'Общая'
+                : sections[1].querySelector('.card-header-left-title').textContent;
+
+
+            const link = document.createElement('a');
+            link.download = `${name}.png`;
+            link.href = dataUrl;
+            link.click();
+        } finally {
+            // возвращаем svg с defs на место и снимаем дублирующие атрибуты
+            if (defsSvg && defsParent) defsParent.appendChild(defsSvg);
+            inputs.forEach(input => input.removeAttribute('value'));
+        }
+    });
+
 
 
 
@@ -355,6 +487,7 @@ if (!loginPage()) {
     // ===== КРУГОВЫЕ ДИАГРАММЫ (черновик) =====
 
     function updateRings() {
+        if (viewMode) return; // в режиме просмотра кольца не рисуем
         const NS = 'http://www.w3.org/2000/svg';
         const el = (tag, attrs = {}, parent) => {
             const node = document.createElementNS(NS, tag);
@@ -393,7 +526,8 @@ if (!loginPage()) {
         };
 
         if (!updateRings.defs) {
-            const defs = el('defs', {}, el('svg', { width: 0, height: 0 }, document.body));
+            const holder = el('svg', { width: 0, height: 0 }, document.body);
+            const defs = el('defs', {}, holder);
             const filter = el('filter', { id: 'ringShadow', x: '-40%', y: '-40%', width: '180%', height: '190%' }, defs);
             el('feDropShadow', { dx: 0, dy: 7, stdDeviation: 7, 'flood-color': '#263b50', 'flood-opacity': 0.22 }, filter);
 
@@ -409,6 +543,8 @@ if (!loginPage()) {
             });
 
             updateRings.defs = true;
+            updateRings.defsSvg = holder; // <-- добавить (holder — тот самый svg с width: 0)
+
         }
 
         const read = card => {
@@ -546,6 +682,13 @@ if (!loginPage()) {
                 label.style.fill = 'var(--grey)';
                 label.textContent = d.name;
                 el('circle', { cx: dotX, cy: y, r: 6, fill: d.color }, g);
+                // зона наведения на всю высоту строки — убирает промежутки между педагогами
+                const hitTop = i === 0 ? divY + 1 : y - gapY / 2;
+                el('rect', {
+                    x: barLeft, y: hitTop,
+                    width: dotX - barLeft + 12, height: (y + gapY / 2) - hitTop,
+                    fill: 'none', 'pointer-events': 'all',
+                }, g);
 
                 g.addEventListener('mouseenter', () => setFocus(d, true));
                 g.addEventListener('mouseleave', () => setFocus(d, false));
@@ -690,7 +833,7 @@ if (!loginPage()) {
                 value: Math.max(0, Number(value) || 0)
             }));
 
-            const W = 600, H = 300;
+            const W = 630, H = 300;
             const pad = { top: 40, bottom: 40, right: 40, left: 40 };
             const innerH = H - pad.top - pad.bottom;
             const innerW = W - pad.left - pad.right;
@@ -907,6 +1050,23 @@ if (!loginPage()) {
                 });
             });
 
+            // колонки наведения по месяцам: сплошные зоны без промежутков,
+            // ловят мышь по всей высоте графика — от верха до самих месяцев
+            const stepX = innerW / (lineMonths.length - 1);
+            points.forEach((p, k) => {
+                const left = k === 0 ? 0 : p.x - stepX / 2;
+                const right = k === lineMonths.length - 1 ? W : p.x + stepX / 2;
+                const zone = el('rect', {
+                    x: left, y: 0,
+                    width: right - left, height: floorY + monthsGap,
+                    fill: 'none', 'pointer-events': 'all',
+                }, svg);
+                zone.style.cursor = 'pointer';
+                zone.addEventListener('mouseenter', () => setFocus(k, true));
+                zone.addEventListener('mouseleave', () => setFocus(k, false));
+            });
+
+
 
             // --- анимация ---
             const lineDur = 2000, avgDur = 1000;
@@ -984,7 +1144,7 @@ if (!loginPage()) {
 
     // Загрузчик
     const loader = document.querySelector("#loader");
- 
+
     function loading(promise) {
         loading.pending = (loading.pending || 0) + 1;
         promise.then(() => {
