@@ -165,13 +165,27 @@ section {
     }
 }
 
+body.stat>main>.block {
+    display: none;
+}
+
+body.stat .navigate-teacher:not(.active) {
+    display: none;
+}
+
+
 
 
 
 
 /* Мобилка */
 @media (max-width: 480px) {
+    section {
+        gap: 10px;
+    }
+
     .block {
         flex-direction: column;
+        gap: 10px;
     }
 }

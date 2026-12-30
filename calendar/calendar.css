@@ -1,4 +1,7 @@
-/* Слово время */
+body {
+    width: max-content;
+}
+
 .card-calendar-time {
     border-radius: 0;
 }

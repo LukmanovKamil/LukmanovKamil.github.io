@@ -13,7 +13,6 @@ import {
     getDocs
 } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-firestore.js";
 
-
 const firebaseConfig = {
     apiKey: "AIzaSyDXTquXzAgbDRGl337rgTCuUZbHSvkmnjQ",
     authDomain: "freemotion-74.firebaseapp.com",
@@ -30,11 +29,12 @@ const db = getFirestore(app);
 const data = await (await fetch('/assets/users.json')).json();
 const users = data.users;
 const teachers = users.filter(u => u.teacher);
+const timesName = data.timesName;
 
 // Роли, допущенные на эту страницу
 const roles = ["admin", "teacher"];
 
-// Запись в local
+// Запись в браузер
 const setUser = user => localStorage.setItem("User", user);
 const getUser = () => localStorage.getItem("User");
 const setRole = role => localStorage.setItem("Role", role);
@@ -50,24 +50,22 @@ const loginPage = () =>
     location.pathname === "/" ||
     location.pathname.endsWith("/championships/login.html");
 
-if (loginPage()) {
-    if (getUser() && roles.includes(getRole())) {
-        location.replace("/championships");
-    }
-} else {
-    if (!getUser() || !roles.includes(getRole())) {
-        location.replace("/championships/login.html");
-    }
+if (loginPage() && getUser() && roles.includes(getRole())) {
+    location.replace("/championships");
 }
 
+if (!loginPage() && (!getUser() || !roles.includes(getRole()))) {
+    location.replace("/championships/login.html");
+}
+
+// Добавлении ограничения для педагога
 if (getRole() === "teacher") {
     document.body.classList.add("teachers");
 }
 
 // Проверка входа
 if (loginPage()) {
-    const form = document.querySelector("form");
-    form.addEventListener("submit", e => {
+    document.querySelector("form")?.addEventListener("submit", e => {
         e.preventDefault();
         const login = document.querySelector(".login").value.trim();
         const password = document.querySelector(".password").value;
@@ -96,57 +94,55 @@ if (loginPage()) {
             document.querySelector(".error").classList.remove("active");
         }
     });
-};
+}
 
 // Выход из аккаунта
 if (!loginPage()) {
-    document.querySelectorAll(".logo").forEach(logo =>
-        logo.addEventListener("click", async () => {
-            if (await Modal(
-                "Выход из системы",
-                "Вы действительно хотите выйти?",
-                "Да",
-                "Нет"
-            )) {
-                clearUser();
-            }
-        })
-    );
+    document.querySelector(".logo").addEventListener("click", async () => {
+        if (await Modal(
+            "Выход из системы",
+            "Вы действительно хотите выйти?",
+            "Да",
+            "Нет"
+        )) {
+            clearUser();
+        }
+    });
 }
 
-// Сайт
-if (!loginPage()) {
-
-    // Данные
-    const months = ["Января", "Февраля", "Марта", "Апреля", "Мая", "Июня", "Июля", "Августа", "Сентября", "Октября", "Ноября", "Декабря"];
 
 
 
-    function fillRow(row, item) {
-        row.querySelector(".name").textContent = item.Имя;
-        row.querySelector(".city").textContent = item.Город;
-        row.querySelector(".date").textContent = formatDate(item.Дата);
-        applyDateClass(row.querySelector(".date"), item.Дата);
 
-        const linkCell = row.querySelector(".link");
-        linkCell.replaceChildren();
+// САЙТ
 
-        if (item.Ссылка) {
-            const link = document.createElement("a");
-            link.href = item.Ссылка;
-            link.target = "_blank";
-            link.rel = "noopener noreferrer";
-            link.textContent = item.Ссылка;
-            linkCell.append(link);
-        }
+// Имена
+const monthsName = ["Января", "Февраля", "Марта", "Апреля", "Мая", "Июня", "Июля", "Августа", "Сентября", "Октября", "Ноября", "Декабря"];
+
+function fillRow(row, item) {
+    row.querySelector(".name").textContent = item.Имя;
+    row.querySelector(".city").textContent = item.Город;
+    row.querySelector(".date").textContent = formatDate(item.Дата);
+    applyDateClass(row.querySelector(".date"), item.Дата);
+
+    const linkCell = row.querySelector(".link");
+    linkCell.replaceChildren();
+
+    if (item.Ссылка) {
+        const link = document.createElement("a");
+        link.href = item.Ссылка;
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+        link.textContent = item.Ссылка;
+        linkCell.append(link);
     }
+}
 
-
-    function buildRow(item) {
-        const row = document.createElement("div");
-        row.className = "card-table-item";
-        row.item = item;
-        row.innerHTML = `
+function buildRow(item) {
+    const row = document.createElement("div");
+    row.className = "card-table-item";
+    row.item = item;
+    row.innerHTML = `
         <div class="name"></div>
         <div class="city"></div>
         <div class="date"></div>
@@ -155,151 +151,134 @@ if (!loginPage()) {
             <button class="edit-champ"><img src="/assets/icons/edit.png"></button>
             <button class="delete-champ"><img src="/assets/icons/delete.png"></button>
         </div>`;
-        fillRow(row, item);
-        return row;
+    fillRow(row, item);
+    return row;
+}
+
+function formatDate(value) {
+    if (!value) return "";
+    const d = new Date(value);
+    return isNaN(d) ? value : `${d.getDate()} ${monthsName[d.getMonth()]} ${d.getFullYear()}`;
+}
+
+document.addEventListener("click", async (e) => {
+
+    //Добавление
+    if (e.target.closest(".add-champ")) {
+        const data = await ModalChampionships();
+        if (!data) return;
+
+        await saveChamp(null, data);
+        loadChamps();
+        return;
     }
 
-    function formatDate(value) {
-        if (!value) return "";
-        const d = new Date(value);
-        return isNaN(d) ? value : `${d.getDate()} ${months[d.getMonth()]} ${d.getFullYear()}`;
+    //Редактирование
+    const editBtn = e.target.closest(".edit-champ");
+    if (editBtn) {
+        const row = editBtn.closest(".card-table-item");
+
+        const result = await ModalChampionships(row.item);
+        if (!result) return;
+
+        await saveChamp(row.item.id, result);
+        loadChamps();
+        return;
     }
 
+    //Удаление
+    const delBtn = e.target.closest(".delete-champ");
+    if (delBtn) {
+        const row = delBtn.closest(".card-table-item");
+        const name = row.item.Имя || "без названия";
 
-    document.addEventListener("click", async (e) => {
-
-        // --- Добавление ---
-        if (e.target.closest(".add-champ")) {
-            const data = await ModalChampionships();
-            if (!data) return;
-
-            await saveChamp(null, data);
+        if (await Modal(
+            "Удалить чемпионат?",
+            `Вы действительно хотите удалить "<b>${name}</b>"?`,
+            "Да",
+            "Нет"
+        )) {
+            await deleteDoc(doc(collection(db, "Чемпионаты"), row.item.id));
             loadChamps();
-            return;
         }
+        return;
+    }
+});
 
-        // --- Редактирование ---
-        const editBtn = e.target.closest(".edit-champ");
-        if (editBtn) {
-            const row = editBtn.closest(".card-table-item");
+// Загрузка чемпионатов
+async function loadChamps() {
+    const snap = await getDocs(collection(db, "Чемпионаты"));
+    const addChamp = document.querySelector(".add-champ");
+    if (!addChamp) return;
 
-            const result = await ModalChampionships(row.item);
-            if (!result) return;
+    addChamp.parentNode.querySelectorAll(".card-table-item").forEach(row => row.remove());
 
-            await saveChamp(row.item.id, result);
-            loadChamps();
-            return;
-        }
+    const items = snap.docs.map(d => ({ ...d.data(), id: d.id }));
+    sortChamps(items).forEach(item =>
+        addChamp.before(buildRow(item))
+    );
+}
 
-        // --- Удаление ---
-        const delBtn = e.target.closest(".delete-champ");
-        if (delBtn) {
-            const row = delBtn.closest(".card-table-item");
-            const name = row.item.Имя || "без названия";
+// Сохранение чемпионата
+async function saveChamp(id, champ) {
+    if (id) {
+        await setDoc(doc(collection(db, "Чемпионаты"), id), champ);
+    } else {
+        await addDoc(collection(db, "Чемпионаты"), champ);
+    }
+}
 
-            if (await Modal(
-                "Удалить чемпионат?",
-                `Вы действительно хотите удалить "<b>${name}</b>"?`,
-                "Да",
-                "Нет"
-            )) {
-                await deleteDoc(doc(collection(db, "Чемпионаты"), row.item.id));
-                loadChamps();
-            }
-            return;
-        }
+function sortChamps(items) {
+    const today = new Date();
+    today.setHours(0, 0, 0, 0);
+
+    return items.sort((a, b) => {
+        const dateA = a.Дата ? new Date(a.Дата + "T00:00:00") : null;
+        const dateB = b.Дата ? new Date(b.Дата + "T00:00:00") : null;
+
+        const pastA = !dateA || dateA < today;
+        const pastB = !dateB || dateB < today;
+
+        if (pastA !== pastB) return pastA ? 1 : -1;
+
+        return dateA - dateB;
     });
+}
 
+function applyDateClass(cell, dateString) {
+    cell.classList.remove("orange", "green", "red");
+    if (!dateString) return;
 
+    const today = new Date();
+    today.setHours(0, 0, 0, 0);
 
+    const champDate = new Date(dateString + "T00:00:00");
 
-    // Загрузка чемпионатов
-    async function loadChamps() {
-        const snap = await getDocs(collection(db, "Чемпионаты"));
-        const addChamp = document.querySelector(".add-champ");
-        if (!addChamp) return;
-
-        addChamp.parentNode.querySelectorAll(".card-table-item").forEach(row => row.remove());
-
-        const items = snap.docs.map(d => ({ ...d.data(), id: d.id }));
-        sortChamps(items).forEach(item =>
-            addChamp.before(buildRow(item))
-        );
+    if (champDate < today) {
+        cell.classList.add("red");
+    } else {
+        const diffDays = Math.round((champDate - today) / (24 * 60 * 60 * 1000));
+        cell.classList.add(diffDays <= 30 ? "orange" : "green");
     }
+}
 
+// Клик повсей ячейки дат
+document.addEventListener("click", e => {
+    const input = e.target.closest('input[type="date"]');
+    if (!input) return;
+    if (window.matchMedia("(hover: none)").matches) return;
+    input.showPicker?.();
+});
 
-    // Сохранение чемпионата
-    async function saveChamp(id, champ) {
-        if (id) {
-            await setDoc(doc(collection(db, "Чемпионаты"), id), champ);
-        } else {
-            await addDoc(collection(db, "Чемпионаты"), champ);
-        }
-    }
-
-
-
-
-
-
-
-
-
-
-
-
-    function sortChamps(items) {
-        const today = new Date();
-        today.setHours(0, 0, 0, 0);
-
-        return items.sort((a, b) => {
-            const dateA = a.Дата ? new Date(a.Дата + "T00:00:00") : null;
-            const dateB = b.Дата ? new Date(b.Дата + "T00:00:00") : null;
-
-            const pastA = !dateA || dateA < today;
-            const pastB = !dateB || dateB < today;
-
-            if (pastA !== pastB) return pastA ? 1 : -1;
-
-            return dateA - dateB;
-        });
-    }
-
-    function applyDateClass(cell, dateString) {
-        cell.classList.remove("orange", "green", "red");
-        if (!dateString) return;
-
-        const today = new Date();
-        today.setHours(0, 0, 0, 0);
-
-        const champDate = new Date(dateString + "T00:00:00");
-
-        if (champDate < today) {
-            cell.classList.add("red");
-        } else {
-            const diffDays = Math.round((champDate - today) / (24 * 60 * 60 * 1000));
-            cell.classList.add(diffDays <= 30 ? "orange" : "green");
-        }
-    }
-
-
-    // Клик повсей ячейки дат
-    document.addEventListener("click", e => {
-        const input = e.target.closest('input[type="date"]');
-        if (!input) return;
-        if (window.matchMedia("(hover: none)").matches) return;
-        input.showPicker?.();
-    });
-
-    // Загрузчик
-    const loader = document.querySelector("#loader");
-
+// Загрузчик
+const loader = document.querySelector("#loader");
+if (loader) {
     function loading(promise) {
         loading.pending = (loading.pending || 0) + 1;
-        promise.then(() => {
+        promise.finally(() => {
             loading.pending--;
             if (!loading.pending) setTimeout(() => loader.style.display = "none", 500);
-        }).catch(() => { });
+        }).catch(console.error);
     }
 
     loading(loadChamps());
