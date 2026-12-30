@@ -241,7 +241,8 @@ function sortChamps(items) {
 
         if (pastA !== pastB) return pastA ? 1 : -1;
 
-        return dateA - dateB;
+        if (pastA) return (dateB || 0) - (dateA || 0);
+        return (dateA || 0) - (dateB || 0);
     });
 }
 
