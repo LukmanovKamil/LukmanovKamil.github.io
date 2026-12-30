@@ -694,8 +694,10 @@ async function updateLines() {
     const lineMonths = ["Сентябрь", "Октябрь", "Ноябрь", "Декабрь", "Январь", "Февраль", "Март", "Апрель", "Май"];
     const lineKeys = [
         "Учеников", "Стоимость", "Оплачено", "Осталось", "Доход", "Расход",
-        "Налог", "Аренда", "Процент"
+        "Налог", "Аренда", "Процент",
+        "Вода", "Ремонт", "Удержание"
     ];
+
 
     const el = (tag, attrs = {}, parent) => {
         const node = document.createElementNS(NS, tag);
@@ -1035,9 +1037,16 @@ async function updateLines() {
         requestAnimationFrame(frame);
     };
 
+    // удержание: отношение учеников месяца к сентябрьскому, в процентах
+    const students = column("Учеников");
+    const retention = students.map(n => students[0] ? Math.round(n / students[0] * 100) : 0);
+
     lineKeys.forEach((key, k) => {
-        draw(document.getElementById('table-line-' + (k + 1)), column(key));
+        const values = key === "Удержание" ? retention : column(key);
+        draw(document.getElementById('table-line-' + (k + 1)), values);
     });
+
+
 }
 
 navigateTeachers?.addEventListener('click', () => updateLines());
